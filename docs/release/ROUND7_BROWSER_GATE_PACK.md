@@ -277,3 +277,68 @@ The one mobile case reached the screenshot at line 95 and printed
 printed `waiting for fonts to load...` and `fonts loaded`. The
 diagnostic established the timeout point. It did not establish an
 application defect or a result on the required Chromium build.
+
+The exact original `5699489e3015207f7a167b350776c129ae294198` checkout
+reproduced the R6-5 16-suite manifest against disposable PostgreSQL 17.12
+on a private Unix socket. The first attempt used a dot in the temporary
+directory name and the fixture rejected it with
+`Native database tests require a local temporary Unix socket`.
+The same command and tests passed after choosing a directory name that
+matched the fixture's allowed socket pattern.
+
+```text
+ Test Files  16 passed (16)
+      Tests  222 passed (222)
+   Duration  84.40s (tests 96%, import 3%, transform 1%)
+```
+
+All three browser planners also completed on the independently checked out
+Stage 2 baseline `d3592659004ae787966452d3fc1b2db8c6f34678`. Their
+`plan.json` results reported:
+
+```json
+{"index":1,"full":579,"selected":201,"declared_skips":0}
+{"index":2,"full":579,"selected":189,"declared_skips":0}
+{"index":3,"full":579,"selected":189,"declared_skips":0}
+```
+
+A shard's collection confirms selection. Its gate still requires the
+pinned binary, native execution and the validator.
+
+<details>
+<summary>All 24 diagnostic case outcomes on system Chromium</summary>
+
+```text
+  ✓   1 [desktop] › tests/browser/release.spec.ts:4:1 › three contractors complete internal approval, signature, invoicing, deposit and refund (8.7s)
+  ✓   3 [desktop] › tests/browser/release.spec.ts:129:1 › internal workflow is accessible and live features stay hidden in the ordinary workspace (3.0s)
+  ✓   2 [desktop] › tests/browser/customer-change-requests.spec.ts:9:1 › exact-version customer change requests preserve brands, evidence, text safety and accessible responsive confirmation (17.6s)
+  ✓   5 [desktop] › tests/browser/customer-change-requests.spec.ts:125:1 › acknowledgment and offer expiry fail closed in the visible review (2.1s)
+  ✓   6 [desktop] › tests/browser/customer-change-requests.spec.ts:158:1 › unsaved version, property and contractor switches clear the note and acknowledgment (2.9s)
+  ✓   7 [desktop] › tests/browser/customer-change-requests.spec.ts:202:3 › delayed real-component response cannot display success after property switch (2.0s)
+  ✓   8 [desktop] › tests/browser/customer-change-requests.spec.ts:202:3 › delayed real-component response cannot display success after contractor switch (2.2s)
+  ✓   9 [desktop] › tests/browser/customer-change-requests.spec.ts:202:3 › delayed real-component response cannot display success after version switch (2.4s)
+  ✓   4 [tablet] › tests/browser/customer-change-requests.spec.ts:9:1 › exact-version customer change requests preserve brands, evidence, text safety and accessible responsive confirmation (22.8s)
+  ✓  11 [tablet] › tests/browser/customer-change-requests.spec.ts:125:1 › acknowledgment and offer expiry fail closed in the visible review (2.0s)
+  ✓  12 [tablet] › tests/browser/customer-change-requests.spec.ts:158:1 › unsaved version, property and contractor switches clear the note and acknowledgment (3.1s)
+  ✓  13 [tablet] › tests/browser/customer-change-requests.spec.ts:202:3 › delayed real-component response cannot display success after property switch (2.2s)
+  ✓  10 [tablet] › tests/browser/release.spec.ts:4:1 › three contractors complete internal approval, signature, invoicing, deposit and refund (12.9s)
+  ✓  14 [tablet] › tests/browser/customer-change-requests.spec.ts:202:3 › delayed real-component response cannot display success after contractor switch (2.1s)
+  ✓  15 [tablet] › tests/browser/release.spec.ts:129:1 › internal workflow is accessible and live features stay hidden in the ordinary workspace (3.9s)
+  ✓  16 [tablet] › tests/browser/customer-change-requests.spec.ts:202:3 › delayed real-component response cannot display success after version switch (2.5s)
+  ✓  18 [mobile] › tests/browser/release.spec.ts:4:1 › three contractors complete internal approval, signature, invoicing, deposit and refund (16.9s)
+  ✓  19 [mobile] › tests/browser/release.spec.ts:129:1 › internal workflow is accessible and live features stay hidden in the ordinary workspace (4.0s)
+  ✘  17 [mobile] › tests/browser/customer-change-requests.spec.ts:9:1 › exact-version customer change requests preserve brands, evidence, text safety and accessible responsive confirmation (30.2s)
+  ✓  20 [mobile] › tests/browser/customer-change-requests.spec.ts:125:1 › acknowledgment and offer expiry fail closed in the visible review (2.8s)
+  ✓  21 [mobile] › tests/browser/customer-change-requests.spec.ts:158:1 › unsaved version, property and contractor switches clear the note and acknowledgment (4.8s)
+  ✓  22 [mobile] › tests/browser/customer-change-requests.spec.ts:202:3 › delayed real-component response cannot display success after property switch (4.5s)
+  ✓  23 [mobile] › tests/browser/customer-change-requests.spec.ts:202:3 › delayed real-component response cannot display success after contractor switch (3.8s)
+  ✓  24 [mobile] › tests/browser/customer-change-requests.spec.ts:202:3 › delayed real-component response cannot display success after version switch (4.1s)
+```
+
+</details>
+
+An isolated rerun selected only the mobile case with one worker and its
+unchanged timeout. It also returned `1 failed` and
+`Test timeout of 30000ms exceeded.` It reached the detail screenshot
+at line 99 before reporting
+`Error: locator.screenshot: Target page, context or browser has been closed`.
