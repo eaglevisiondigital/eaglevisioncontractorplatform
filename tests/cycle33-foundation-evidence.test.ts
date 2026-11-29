@@ -1,3 +1,8 @@
+import {
+  originalFoundationWorkflow,
+  originalFoundationSource,
+  workflowAt,
+} from '../scripts/foundation-workflow-history.mts';
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
@@ -599,8 +604,28 @@ describe('Foundation exact native coverage admission', () => {
       ),
     ).toBe(355);
   });
+  it('runs the proven complete launch job layout in the canonical gate with the original trigger and verify status', () => {
+    const canonical = readFileSync('.github/workflows/ci.yml', 'utf8');
+    const launch = workflowAt(
+      originalFoundationSource,
+      '.github/workflows/foundation-launch-integration.yml',
+    ).toString();
+    const [header, originalJobs] = originalFoundationWorkflow()
+      .toString()
+      .split('jobs:\n');
+    const jobs = launch.split('jobs:\n')[1];
+    expect(jobs.split('  postgres17:\n')[1]).toBe(
+      originalJobs.split('  postgres17:\n')[1],
+    );
+    expect(canonical).toBe(
+      header +
+        'jobs:\n' +
+        jobs +
+        '  verify:\n    if: always()\n    needs: [preflight, application, browser]\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    env:\n      PREFLIGHT: ${{ needs.preflight.result }}\n      APPLICATION: ${{ needs.application.result }}\n      BROWSER: ${{ needs.browser.result }}\n    steps:\n      - name: Require all Foundation verification jobs to pass\n        run: |\n          test "$PREFLIGHT" = success && test "$APPLICATION" = success && test "$BROWSER" = success\n',
+    );
+  });
   it('keeps original postgres17 bytes and every original npm check component and budget', () => {
-    const frozen = readFileSync('.github/workflows/ci.yml', 'utf8');
+    const frozen = originalFoundationWorkflow().toString();
     const current = readFileSync(
       '.github/workflows/cycle33-foundation-runtime.yml',
       'utf8',

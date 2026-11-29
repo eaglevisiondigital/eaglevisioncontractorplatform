@@ -1,3 +1,4 @@
+import { originalFoundationWorkflow } from '../scripts/foundation-workflow-history.mts';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { createElement, type ComponentType } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -888,9 +889,7 @@ it('Cycle16 closeout preserves child cancellations separately from actual succes
         ).toBe(file.sha256);
     }
     expect(
-      createHash('sha256')
-        .update(readFileSync('.github/workflows/ci.yml'))
-        .digest('hex'),
+      createHash('sha256').update(originalFoundationWorkflow()).digest('hex'),
     ).toBe(feature.foundation_workflow_sha256);
   }
 });

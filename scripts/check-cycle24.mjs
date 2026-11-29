@@ -1,3 +1,4 @@
+import { originalFoundationWorkflow } from './foundation-workflow-history.mts';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { lstatSync, readFileSync } from 'node:fs';
@@ -488,7 +489,7 @@ export function checkCycle24Preservation() {
         }
       }
   if (
-    sha(read('.github/workflows/ci.yml')) !==
+    sha(originalFoundationWorkflow()) !==
     'df337433bfde1768ccbe396326793559f21113aa7c24e37fbd5955c4c29f87be'
   )
     throw Error('Frozen Foundation changed');

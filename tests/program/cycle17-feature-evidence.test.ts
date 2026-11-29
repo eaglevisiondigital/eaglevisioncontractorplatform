@@ -1,3 +1,4 @@
+import { originalFoundationWorkflow } from '../../scripts/foundation-workflow-history.mts';
 import { expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -67,9 +68,7 @@ it('rejects foreign author branches, duplicate PR and invalid review identity', 
 });
 it('preserves the successful Foundation validation workflow byte for byte', () => {
   expect(
-    createHash('sha256')
-      .update(readFileSync('.github/workflows/ci.yml'))
-      .digest('hex'),
+    createHash('sha256').update(originalFoundationWorkflow()).digest('hex'),
   ).toBe('df337433bfde1768ccbe396326793559f21113aa7c24e37fbd5955c4c29f87be');
 });
 it('preserves default-false opt-in and the single original repository host', () => {

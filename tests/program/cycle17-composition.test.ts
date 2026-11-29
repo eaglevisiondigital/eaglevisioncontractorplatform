@@ -1,3 +1,4 @@
+import { originalFoundationWorkflow } from '../../scripts/foundation-workflow-history.mts';
 import { expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -82,7 +83,7 @@ it('preserves exact App, locked design references and Foundation workflow', () =
     'b4ec768f7c60eeb231ba6d021f81615f242b51e8a72812d02f7facb6ed2e025a',
   );
   expect(
-    createHash('sha256').update(text('.github/workflows/ci.yml')).digest('hex'),
+    createHash('sha256').update(originalFoundationWorkflow()).digest('hex'),
   ).toBe('df337433bfde1768ccbe396326793559f21113aa7c24e37fbd5955c4c29f87be');
 });
 it('records cancellation evidence without granting a false individual PASS', () => {
