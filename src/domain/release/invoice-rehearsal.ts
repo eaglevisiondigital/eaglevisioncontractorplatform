@@ -61,10 +61,10 @@ export class InvoiceRehearsalInbox {
     }
 
     const subject = `Invoice ${invoice.invoice_number}`;
-    const total = new Intl.NumberFormat('en-US', {
+    const money = new Intl.NumberFormat('en-US', {
       style: 'currency',
       currency: invoice.currency,
-    }).format(invoice.total_minor / 100);
+    });
     const message: InvoiceDelivery = {
       key: key(invoice),
       invoiceNumber: invoice.invoice_number,
@@ -73,8 +73,11 @@ export class InvoiceRehearsalInbox {
       body: [
         invoice.snapshot.company.name,
         subject,
-        ...invoice.snapshot.lines.map((line) => line.description),
-        `Total: ${total}`,
+        ...invoice.snapshot.lines.map(
+          (line) =>
+            `${line.description}: ${money.format(line.amount_minor / 100)}`,
+        ),
+        `Total: ${money.format(invoice.total_minor / 100)}`,
       ].join('\n'),
       sentAt: new Date().toISOString(),
       outcome: 'delivered_to_internal_sink',
@@ -104,5 +107,6 @@ export async function openInvoiceRehearsalInbox() {
     };
     open.onsuccess = () => resolve(new InvoiceRehearsalInbox(open.result));
     open.onerror = () => reject(open.error);
+    open.onblocked = () => reject(new Error('The inbox is busy.'));
   });
 }
