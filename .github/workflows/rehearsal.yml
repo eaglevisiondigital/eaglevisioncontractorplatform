@@ -1,13 +1,13 @@
 name: Synthetic rehearsal compatibility
 on:
   push:
-    branches: ['codex/**']
+    branches: ['codex/**', 'ci/pr424-rehearsal-ubuntu24']
   pull_request:
 permissions:
   contents: read
 jobs:
   synthetic-crypto48:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
