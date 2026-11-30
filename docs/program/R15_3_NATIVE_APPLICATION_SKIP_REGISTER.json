@@ -1,0 +1,574 @@
+{
+  "scope": "Declared native PostgreSQL-only exclusions in the eight-shard application matrix. Historical separate Round 12 six-handoff raw tally exclusions are not identified by this register.",
+  "artifactSource": "c605271989c3d10c3aa1fac89740e774e37850ee",
+  "artifactTree": "140a27945dc7928c2e8e081ea0bd1315f24fa82e",
+  "localCollection": {
+    "source": "b4bda8ff5e163081334c815a7ad575e5943b2f22",
+    "tree": "1a0e0dd07e4c03714a99e22faab60795e98e4048",
+    "matchedRunnableIdentities": 394,
+    "skippedIdentitiesCollectedForExecution": 0
+  },
+  "reasonDefinitions": {
+    "native-fork": "Closed by design in the application matrix. Source guard `skipIf(!db.fork)`. In application scope, tests/database/engine.ts selects PGlite without a native database peer connection.",
+    "native-mode": "Closed by design in the application matrix. Source guard `skipIf(!native)`. Native mode requires a local disposable socket or the dedicated CI PostgreSQL job.",
+    "native-browser": "Closed by design in the application matrix. Source guard `skipIf(!native || process.env.EV_CUSTOMER_REQUEST_BROWSER !== 'true')`. This case belongs to native PostgreSQL plus browser scope.",
+    "local-socket": "Closed by design in the application matrix. Source guard `skipIf(!process.env.EV_TEST_PG_SOCKET)`. Backend-termination case requires the disposable local PostgreSQL Unix socket."
+  },
+  "reasonCounts": {
+    "native-mode": 258,
+    "native-fork": 88,
+    "native-browser": 1,
+    "local-socket": 1
+  },
+  "total": 348,
+  "shards": [
+    {
+      "shard": 1,
+      "artifact": "https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46480100740/artifacts/15407189207",
+      "skipCount": 33,
+      "files": [
+        {
+          "file": "tests/database/maintenance-authority.test.ts",
+          "reasons": {
+            "native-mode": [
+              "native PostgreSQL17 · Workstream2E server-owned authority > D001 raw SQL cannot reuse an issued claim after top-level rollback or manufacture a new request",
+              "native PostgreSQL17 · Workstream2E server-owned authority > D001 raw SQL without issuer claim denies for company0; authorized service works",
+              "native PostgreSQL17 · Workstream2E server-owned authority > D001 raw SQL without issuer claim denies for company1; authorized service works",
+              "native PostgreSQL17 · Workstream2E server-owned authority > D001 raw SQL without issuer claim denies for company2; authorized service works",
+              "native PostgreSQL17 · Workstream2E server-owned authority > D001 runtime and issuer cannot grant/reset claims or cross their permission boundary",
+              "native PostgreSQL17 · Workstream2E server-owned authority > D001 savepoint rollback cannot resurrect a consumed one-shot claim",
+              "native PostgreSQL17 · Workstream2E server-owned authority > D002 coordinated standalone finish and gateway reads follow the same order without deadlock",
+              "native PostgreSQL17 · Workstream2E server-owned authority > a reservation-only loss retains original lifecycle; no replacement capability or automatic prepare",
+              "native PostgreSQL17 · Workstream2E server-owned authority > an expired issued claim cannot authorize a later mutation",
+              "native PostgreSQL17 · Workstream2E server-owned authority > changed command/request and another backend cannot borrow an issued transaction claim",
+              "native PostgreSQL17 · Workstream2E server-owned authority > concurrent service requests share one server claim and cannot create duplicate notes or receipts",
+              "native PostgreSQL17 · Workstream2E server-owned authority > exception-subtransaction rollback also cannot replay a burned claim",
+              "native PostgreSQL17 · Workstream2E server-owned authority > explicit follow-up remains one existing inspection draft and duplicate execute only reconciles",
+              "native PostgreSQL17 · Workstream2E server-owned authority > failed SQLite persistence prevents all server issuance and remote mutation",
+              "native PostgreSQL17 · Workstream2E server-owned authority > final capability revocation rolls mutation/outcome back but keeps authoritative claim",
+              "native PostgreSQL17 · Workstream2E server-owned authority > issuer rejects stale/substituted runtime metadata backend_start",
+              "native PostgreSQL17 · Workstream2E server-owned authority > issuer rejects stale/substituted runtime metadata closed",
+              "native PostgreSQL17 · Workstream2E server-owned authority > issuer rejects stale/substituted runtime metadata epoch",
+              "native PostgreSQL17 · Workstream2E server-owned authority > issuer rejects stale/substituted runtime metadata pid",
+              "native PostgreSQL17 · Workstream2E server-owned authority > issuer rejects stale/substituted runtime metadata transaction_id",
+              "native PostgreSQL17 · Workstream2E server-owned authority > new gateway and issuer reject foreign tenant capabilities without accepting caller claims",
+              "native PostgreSQL17 · Workstream2E server-owned authority > private claim sequences cannot be inspected, advanced, reset or altered by either LOGIN",
+              "native PostgreSQL17 · Workstream2E server-owned authority > repair reservation/preparation and canonical readiness compose through per-phase claims",
+              "native PostgreSQL17 · Workstream2E server-owned authority > resource-first admin revocation rejects a waiting mutation without an authority lock inversion",
+              "native PostgreSQL17 · Workstream2E server-owned authority > revoked staff cannot read a retained committed receipt after restart or obtain a new claim",
+              "native PostgreSQL17 · Workstream2E server-owned authority > service loss atafter_intent preserves identity/UNKNOWN; restart only reconciles",
+              "native PostgreSQL17 · Workstream2E server-owned authority > service loss atafter_server_claim preserves identity/UNKNOWN; restart only reconciles",
+              "native PostgreSQL17 · Workstream2E server-owned authority > service loss atafter_transmit preserves identity/UNKNOWN; restart only reconciles",
+              "native PostgreSQL17 · Workstream2E server-owned authority > service loss atduring_mutation preserves identity/UNKNOWN; restart only reconciles",
+              "native PostgreSQL17 · Workstream2E server-owned authority > the new authority metadata is append-only/RLS and neither LOGIN has table or column access"
+            ]
+          }
+        },
+        {
+          "file": "tests/database/property-index.test.ts",
+          "reasons": {
+            "native-fork": [
+              "native FK insert still serializes against parent row locks after cleanup",
+              "native cleanup fails closed under a lock wait and preserves the redundant index on rollback",
+              "native duplicate cleanup preserves representative lookup plans, valid FKs and all5000 rows"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "shard": 2,
+      "artifact": "https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46480100740/artifacts/15408288298",
+      "skipCount": 82,
+      "files": [
+        {
+          "file": "tests/database/customer-broker.test.ts",
+          "reasons": {
+            "native-mode": [
+              "actual connection pool backend replacement blocks before protected admission",
+              "actual consumer process loss after-admission permits exact read only",
+              "actual consumer process loss after-claim permits exact read only",
+              "actual consumer process loss after-commit permits exact read only",
+              "actual consumer process loss after-mutation permits exact read only",
+              "an altered body cannot cross the broker admission into the existing claim",
+              "browser authority fields and forged opaque proofs never dispatch",
+              "catalog review reports unresolved historical TCB rather than operational PASS",
+              "concurrent broker instances cannot admit two commands for the same issued version",
+              "customer cannot use the staff reader and staff cannot submit customer requests",
+              "default-off broker does not call Auth or SQL",
+              "definer column grants exclude private estimate payload and Auth email",
+              "elevated function-owner drift at action time fails closed before admission",
+              "expired publication preserves own historical receipt without reopening scope",
+              "foreign tenant/publication cannot be selected with a genuine fixture identity",
+              "inherited SET authority added to a runtime role prevents admission",
+              "lost admission-commit acknowledgment never dispatches again",
+              "lost consumer-commit acknowledgment never dispatches again",
+              "lost mutation-ack acknowledgment never dispatches again",
+              "new function owners are NOLOGIN/NOBYPASS and cannot modify publication rows through lock grants",
+              "new private payload grants fail the action-time ownership gate",
+              "original issued version and financial/work/communication records remain unchanged",
+              "post-commit customer session revocation denies historical receipt",
+              "public API roles receive no new broker or private mutation privileges",
+              "restricted broker persists actual receipt and reads eligible staff queue for company 0",
+              "restricted broker persists actual receipt and reads eligible staff queue for company 1",
+              "restricted broker persists actual receipt and reads eligible staff queue for company 2",
+              "restricted runtime roles reject direct CRUD, inverse authority, SET ROLE and helper calls",
+              "revoked mapping during an observed registrar publication lock wait denies admission",
+              "revoked mapping rejects admission without a decision",
+              "revoked publication rejects admission without a decision",
+              "revoked session rejects admission without a decision",
+              "revoked staff membership during an observed row-lock wait denies the bounded queue",
+              "revoked user rejects admission without a decision",
+              "separate reader transaction resets claims and excludes private financial fields",
+              "staff aal1 fails exact queue authority",
+              "staff foreign fails exact queue authority",
+              "staff inactive fails exact queue authority",
+              "uncommitted registrar admission cannot authorize the independent issuer"
+            ]
+          }
+        },
+        {
+          "file": "tests/database/customer-requests.test.ts",
+          "reasons": {
+            "native-browser": [
+              "actual native customer form to persisted staff queue is responsive and accessible across all brands"
+            ],
+            "native-mode": [
+              "2,000 Unicode code points persist exactly and do not trigger financial, work or communication effects",
+              "a replacement publication and request ID cannot evade a committed unresolved target",
+              "a wrong claimed body burns entry before validation and cannot be corrected through a savepoint",
+              "actual process interruption after-claim reconciles without resubmission",
+              "actual process interruption after-commit reconciles without resubmission",
+              "actual process interruption after-mutation reconciles without resubmission",
+              "actual process interruption before-claim reconciles without resubmission",
+              "another current customer cannot retrieve an owned receipt even with its request ID",
+              "commits an actual request/receipt and eligible staff queue in native company 0",
+              "commits an actual request/receipt and eligible staff queue in native company 1",
+              "commits an actual request/receipt and eligible staff queue in native company 2",
+              "current staff revocation after an observed membership wait denies the queue",
+              "historical receipt remains readable after publication expiry without reopening issued scope",
+              "ordinary roles and the issuer cannot call the protected writer or access custody/sequence state",
+              "preserves the v1 approve_review call and receipt shape under independent custody",
+              "preserves the v1 decline_review call and receipt shape under independent custody",
+              "rejects wrong exact customer_id before mutation",
+              "rejects wrong exact location_id before mutation",
+              "rejects wrong exact organization_id before mutation",
+              "rejects wrong exact scope_sha256 before mutation",
+              "rejects wrong exact version_id before mutation",
+              "retained customer_id mismatch cannot reveal another receipt",
+              "retained location_id mismatch cannot reveal another receipt",
+              "retained publication_id mismatch cannot reveal another receipt",
+              "retained request_sha256 mismatch cannot reveal another receipt",
+              "retained scope_sha256 mismatch cannot reveal another receipt",
+              "retained user_id mismatch cannot reveal another receipt",
+              "revocation of banned-user during publication wait denies final mutation and retains UNKNOWN",
+              "revocation of deleted-user during publication wait denies final mutation and retains UNKNOWN",
+              "revocation of mapping during publication wait denies final mutation and retains UNKNOWN",
+              "revocation of session during publication wait denies final mutation and retains UNKNOWN",
+              "rollback and savepoints cannot restore a consumed claim or permit a replacement ID",
+              "simultaneous conflicting claims on separate backends admit exactly one command",
+              "staff reader enforces current role estimator and required MFA",
+              "staff reader enforces current role field_staff and required MFA",
+              "staff reader enforces current role foreign and required MFA",
+              "staff reader enforces current role inactive and required MFA",
+              "staff reader enforces current role office_manager and required MFA",
+              "staff reader enforces current role owner-aal1 and required MFA",
+              "the application gateway and prepared adapter use actual committed PostgreSQL records",
+              "two independently attempted commands on the same logical target cannot both claim",
+              "uncommitted issuer state never authorizes a protected mutation"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "shard": 3,
+      "artifact": "https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46480100740/artifacts/15407911470",
+      "skipCount": 106,
+      "files": [
+        {
+          "file": "tests/database/commercial-invoice-drafts.test.ts",
+          "reasons": {
+            "local-socket": [
+              "terminated backend rolls uncommitted draft and receipt back without a replacement command"
+            ],
+            "native-fork": [
+              "JWT expiry while waiting for command lock denies receipt after wall-clock deadline",
+              "bounded lock loss preserves UNKNOWN and denies replacement dispatch",
+              "concurrent creates and stale saves serialize with one revision winner",
+              "reviewed-authority withdrawn before its blocked read resumes denies draft and receipt without an unhandled rejection",
+              "revocation committed before a blocked command resumes prevents draft and receipt",
+              "session withdrawn before its blocked read resumes denies draft and receipt without an unhandled rejection"
+            ]
+          }
+        },
+        {
+          "file": "tests/database/maintenance-persistence.test.ts",
+          "reasons": {
+            "native-mode": [
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > SIGKILL during edit before commit rolls back; absent receipt remains undetermined, never retry permission",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > SIGKILL during follow_up before commit rolls back; absent receipt remains undetermined, never retry permission",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > archive FKs/current-source checks reject cross-property targets and source lines; archive history cannot be edited or exported to customers",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > concurrent exact duplicates return one original receipt; changed payload or actor UUID reuse rejects",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > current anonymous revocation denies both fresh commands and receipt replay",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > current banned revocation denies both fresh commands and receipt replay",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > current deleted revocation denies both fresh commands and receipt replay",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > current estimator employee can edit without acquiring management or financial authority",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > current office_manager employee can edit without acquiring management or financial authority",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > current session revocation denies both fresh commands and receipt replay",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > current staff authority denies unassigned field staff, customers, revoked users and AAL1 management",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > current unconfirmed revocation denies both fresh commands and receipt replay",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > disabled crm gate denies commands and receipt reconciliation",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > disabled estimates gate denies commands and receipt reconciliation",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > disabled feature gate denies commands and receipt reconciliation",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > every new composite foreign key has a usable tenant-leading index prefix",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > later report omission cannot erase the exact earlier finding or infer physical resolution",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > no direct client DML/private export grants; RLS filters actual company rows independently of the test commands",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > old revisions and repeated private notes reject, and notes/receipts are append-only even for fixture owner DML",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > prepares exactly one existing-workflow inspection draft atomically; duplicates and plan/date conflicts roll back",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > read then membership revocation denies write AND receipt replay/reconciliation",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > real wall-clock expiry while blocked rolls back every item/note/receipt effect",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > rejects caller fields, SQL NULL revisions, completion states and invalid dates before any durable effects",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > rejects substituted customer_id even with an authorized same-company actor",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > rejects substituted finding_id even with an authorized same-company actor",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > rejects substituted location_id even with an authorized same-company actor",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > rejects substituted report_id even with an authorized same-company actor",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > rejects substituted report_version even with an authorized same-company actor",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > responsibility requires an active same-company relationship at write time",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > restored old receipts remain historical when the actual saved estimate or tax policy changes",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > retains a committed edit request across two actual child processes and reconciles read-only after receipt loss",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > retains a committed follow_up request across two actual child processes and reconciles read-only after receipt loss",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > retains manual priority, responsibility, date, review and exact private note for contractor 0",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > retains manual priority, responsibility, date, review and exact private note for contractor 1",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > retains manual priority, responsibility, date, review and exact private note for contractor 2",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > retains six current sections, measurements and calculation snapshots across a real reader process restart",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > reviewed status and stale plan revision cannot schedule; manual reopening does not assert repair",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > revocation committed while a writer waits is checked after the actual native lock wait",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > source reports stay immutable and original financial tables remain unaffected by triage",
+              "native PostgreSQL 17 · disposable Workstream 2A persistence contract > two simultaneous employees have one CAS winner and no lost update"
+            ]
+          }
+        },
+        {
+          "file": "tests/database/maintenance-service.test.ts",
+          "reasons": {
+            "native-mode": [
+              "native PostgreSQL17 · Workstream2C local service/custody > Workstream2D defensive review > all six internal readiness sections confer no issue, duplicate, contract, dispatch or financial authority",
+              "native PostgreSQL17 · Workstream2C local service/custody > Workstream2D defensive review > capability mismatch property cannot poison a new local intent",
+              "native PostgreSQL17 · Workstream2C local service/custody > Workstream2D defensive review > capability mismatch report_version cannot poison a new local intent",
+              "native PostgreSQL17 · Workstream2C local service/custody > Workstream2D defensive review > capability mismatch request_id cannot poison a new local intent",
+              "native PostgreSQL17 · Workstream2C local service/custody > Workstream2D defensive review > catalogs effective schema/table/column/function grants, owners, RLS and defaults for the complete local privilege boundary",
+              "native PostgreSQL17 · Workstream2C local service/custody > Workstream2D defensive review > characterizes standalone finish versus gateway lock inversion with native deadlock rollback",
+              "native PostgreSQL17 · Workstream2C local service/custody > Workstream2D defensive review > characterizes trusted runtime LOGIN bypass of local custody without granting other command authority",
+              "native PostgreSQL17 · Workstream2C local service/custody > Workstream2D defensive review > concurrent exact commands with separate caller journals retain one remote receipt and one note",
+              "native PostgreSQL17 · Workstream2C local service/custody > Workstream2D defensive review > ordinary issued baseline stays immutable through original save and exact maintenance commands",
+              "native PostgreSQL17 · Workstream2C local service/custody > Workstream2D defensive review > restricted LOGIN cannot use a aal1 capability",
+              "native PostgreSQL17 · Workstream2C local service/custody > Workstream2D defensive review > restricted LOGIN cannot use a expired capability",
+              "native PostgreSQL17 · Workstream2C local service/custody > Workstream2D defensive review > restricted LOGIN cannot use a revoked capability",
+              "native PostgreSQL17 · Workstream2C local service/custody > Workstream2D defensive review > restricted LOGIN cannot use a session-binding capability",
+              "native PostgreSQL17 · Workstream2C local service/custody > Workstream2D defensive review > service bounds a resource wait, retains UNKNOWN and never retries after lock timeout",
+              "native PostgreSQL17 · Workstream2C local service/custody > Workstream2D defensive review > stdio duplicate evidence rejects before local or remote writes",
+              "native PostgreSQL17 · Workstream2C local service/custody > Workstream2D defensive review > stdio malformed evidence rejects before local or remote writes",
+              "native PostgreSQL17 · Workstream2C local service/custody > Workstream2D defensive review > stdio nested-duplicate evidence rejects before local or remote writes",
+              "native PostgreSQL17 · Workstream2C local service/custody > Workstream2D defensive review > stdio unexpected evidence rejects before local or remote writes",
+              "native PostgreSQL17 · Workstream2C local service/custody > Workstream2D defensive review > stdio utf8 evidence rejects before local or remote writes",
+              "native PostgreSQL17 · Workstream2C local service/custody > Workstream2D defensive review > stdio wrong-operation evidence rejects before local or remote writes",
+              "native PostgreSQL17 · Workstream2C local service/custody > Workstream2D defensive review > truncated stdio frame ends without execution or private payload leakage",
+              "native PostgreSQL17 · Workstream2C local service/custody > a changed inspection-plan revision committed during the shared lock order stops reservation",
+              "native PostgreSQL17 · Workstream2C local service/custody > a guarded estimate save using the composed resource-lock protocol invalidates a waiting review",
+              "native PostgreSQL17 · Workstream2C local service/custody > a lost follow-up acknowledgment reconciles the original one visit after process restart",
+              "native PostgreSQL17 · Workstream2C local service/custody > a real SQLite writer lock makes custody fail closed before any remote mutation",
+              "native PostgreSQL17 · Workstream2C local service/custody > actual capability wall-clock expiry while waiting prevents completion",
+              "native PostgreSQL17 · Workstream2C local service/custody > actual service loss at after_intent retains original edit custody without replay",
+              "native PostgreSQL17 · Workstream2C local service/custody > actual service loss at after_transmit retains original edit custody without replay",
+              "native PostgreSQL17 · Workstream2C local service/custody > actual service loss at before_intent retains original edit custody without replay",
+              "native PostgreSQL17 · Workstream2C local service/custody > administrative ban revocation committed during a real prelocked item wait denies completion",
+              "native PostgreSQL17 · Workstream2C local service/custody > administrative capability revocation committed during a real prelocked item wait denies completion",
+              "native PostgreSQL17 · Workstream2C local service/custody > administrative membership revocation committed during a real prelocked item wait denies completion",
+              "native PostgreSQL17 · Workstream2C local service/custody > administrative session revocation committed during a real prelocked item wait denies completion",
+              "native PostgreSQL17 · Workstream2C local service/custody > another restricted LOGIN cannot use an exact capability bound to the original connection identity",
+              "native PostgreSQL17 · Workstream2C local service/custody > caller GUC/role/organization/actor substitution and temporary search-path shadowing confer no authority",
+              "native PostgreSQL17 · Workstream2C local service/custody > committed readiness remains historical after restart and saved-draft change; no cached 6/6 authority",
+              "native PostgreSQL17 · Workstream2C local service/custody > composes explicit follow-up once, including exact duplicate reconciliation",
+              "native PostgreSQL17 · Workstream2C local service/custody > composes reservation/create and reconciles after complete process restart with no second estimate",
+              "native PostgreSQL17 · Workstream2C local service/custody > current catalog evidence changed during an actual resource wait cannot append old readiness",
+              "native PostgreSQL17 · Workstream2C local service/custody > current same-company membership is required even for a valid restricted test capability",
+              "native PostgreSQL17 · Workstream2C local service/custody > current tax evidence changed during an actual resource wait cannot append old readiness",
+              "native PostgreSQL17 · Workstream2C local service/custody > internal custody, notes and costs do not mutate or enter the exact published report",
+              "native PostgreSQL17 · Workstream2C local service/custody > maintenance and readiness resource commands serialize without partial or duplicate evidence",
+              "native PostgreSQL17 · Workstream2C local service/custody > open readiness append rolls back on whole-service SIGKILL; retained intent blocks replacement IDs",
+              "native PostgreSQL17 · Workstream2C local service/custody > ordinary client roles cannot use the gateway; its NOLOGIN owner has no application DML or grant authority",
+              "native PostgreSQL17 · Workstream2C local service/custody > oversized stdio input is bounded/rejected without custody or source mutation and preserves framing",
+              "native PostgreSQL17 · Workstream2C local service/custody > raw SQL cannot forge a different readiness section, measurements or a stored ready counter",
+              "native PostgreSQL17 · Workstream2C local service/custody > repair service termination at after_creation_commit never manufactures a second target",
+              "native PostgreSQL17 · Workstream2C local service/custody > repair service termination at after_reservation_commit never manufactures a second target",
+              "native PostgreSQL17 · Workstream2C local service/custody > repair service termination at after_reserve never manufactures a second target",
+              "native PostgreSQL17 · Workstream2C local service/custody > repair service termination at during_creation never manufactures a second target",
+              "native PostgreSQL17 · Workstream2C local service/custody > restart after staff revocation denies reconciliation without changing retained evidence",
+              "native PostgreSQL17 · Workstream2C local service/custody > revocation at the final capability lock rolls back the entire already-executed command",
+              "native PostgreSQL17 · Workstream2C local service/custody > runs a restricted maintenance process with durable custody for company 0",
+              "native PostgreSQL17 · Workstream2C local service/custody > runs a restricted maintenance process with durable custody for company 1",
+              "native PostgreSQL17 · Workstream2C local service/custody > runs a restricted maintenance process with durable custody for company 2",
+              "native PostgreSQL17 · Workstream2C local service/custody > runs canonical readiness validation through the restricted SQL gateway",
+              "native PostgreSQL17 · Workstream2C local service/custody > service LOGIN cannot reach application/private tables, raw functions, roles, DDL or capability grants",
+              "native PostgreSQL17 · Workstream2C local service/custody > two independent processes sharing custody can transmit an edit only once"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "shard": 4,
+      "artifact": "https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46480100740/artifacts/15406734931",
+      "skipCount": 5,
+      "files": [
+        {
+          "file": "tests/database/concurrency.test.ts",
+          "reasons": {
+            "native-fork": [
+              "native PostgreSQL concurrent transactions > allocates distinct estimate numbers under simultaneous creation",
+              "native PostgreSQL concurrent transactions > allows only one writer for an optimistic estimate revision",
+              "native PostgreSQL concurrent transactions > locks the same payroll period once under simultaneous preparation",
+              "native PostgreSQL concurrent transactions > permits one open clock under simultaneous clock-in",
+              "native PostgreSQL concurrent transactions > rejects concurrent overlapping time across projects or overhead"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "shard": 5,
+      "artifact": "https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46480100740/artifacts/15407094046",
+      "skipCount": 3,
+      "files": [
+        {
+          "file": "tests/database/commercial-invoice-draft-auth-compatibility.test.ts",
+          "reasons": {
+            "native-fork": [
+              "source withdrawal committed while parent lock blocks a command prevents its draft and receipt"
+            ]
+          }
+        },
+        {
+          "file": "tests/database/material-worker.test.ts",
+          "reasons": {
+            "native-fork": [
+              "native concurrent claims grant only one worker lease",
+              "native duplicate publication permits exactly one compare-and-set writer"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "shard": 6,
+      "artifact": "https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46480100740/artifacts/15407673371",
+      "skipCount": 4,
+      "files": [
+        {
+          "file": "tests/database/nmi-refund-unknown-composition.test.ts",
+          "reasons": {
+            "native-fork": [
+              "native simultaneous signed callbacks merchant 0 conflict retain one immutable event without a financial transition",
+              "native simultaneous signed callbacks merchant 0 duplicate retain one immutable event without a financial transition",
+              "native simultaneous signed callbacks merchant 1 conflict retain one immutable event without a financial transition",
+              "native simultaneous signed callbacks merchant 1 duplicate retain one immutable event without a financial transition"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "shard": 7,
+      "artifact": "https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46480100740/artifacts/15409215063",
+      "skipCount": 82,
+      "files": [
+        {
+          "file": "tests/database/commercial-invoice-draft-final-deadline.test.ts",
+          "reasons": {
+            "native-fork": [
+              "JWT expiry during final receipt INSERT wait denies create and rolls back its revision",
+              "JWT expiry during final receipt INSERT wait denies save and rolls back its revision",
+              "JWT expiry during result projection denies private original-ack after the wait",
+              "JWT expiry during result projection denies private read after the wait"
+            ]
+          }
+        },
+        {
+          "file": "tests/database/payment-provider-store.test.ts",
+          "reasons": {
+            "native-fork": [
+              "native concurrent claims reserve once and concurrent partial refunds cannot overrun capture"
+            ]
+          }
+        },
+        {
+          "file": "tests/database/property.test.ts",
+          "reasons": {
+            "native-fork": [
+              "P0 native: mapping revoked during a mapping lock wait denies customer report access",
+              "P0 native: report lease expiry while blocked on its row denies the projection",
+              "P0 native: session not_after expiry while awaiting a visit lock rolls back every public command effect",
+              "customer audit native: platform role promotion while report discovery waits must deny discovery",
+              "customer audit native: staff role promotion while report discovery waits must deny discovery",
+              "customer proposal native: access expiry during a grant lock wait denies issued review",
+              "customer proposal native: mapping revocation during a lock wait denies discovery",
+              "customer release audit native: publication replay and customer decision must not deadlock",
+              "customer release native: concurrent publication requests persist once and lost response reconciles by receipt only",
+              "customer release native: revoked mapping during a decision wait leaves no decision or audit",
+              "customer workflow native: concurrent opposing decisions persist once with one audit and immutable source",
+              "customer workflow native: jwt expires while decision waits, no preference or audit is inserted",
+              "customer workflow native: publication expires while decision waits, no preference or audit is inserted",
+              "customer workflow native: publisher JWT expires during issued-version lock wait, no publication or audit",
+              "customer workflow native: session expires while decision waits, no preference or audit is inserted",
+              "native concurrent purchase proposals create one change and one invoice draft",
+              "native concurrent report publication permits one immutable version",
+              "native concurrent visit writes have exactly one winner",
+              "native membership revoked during a feature-lock wait prevents all visit effects",
+              "native portal grant expiring during an identity lock wait cannot return a report",
+              "review native: JWT expiry during a visit lock wait rolls back all write/audit effects",
+              "review native: assignment revoked while a field writer waits on a visit is denied",
+              "review native: duplicate scheduled visits create exactly one record and audit event",
+              "review native: module disabled during feature-lock wait cannot return financial reviews",
+              "review native: two NULL-revision writers are both denied with no mutation"
+            ]
+          }
+        },
+        {
+          "file": "tests/database/provider-control.test.ts",
+          "reasons": {
+            "native-fork": [
+              "native independent connections serialize duplicate reserve and refund capacity"
+            ]
+          }
+        },
+        {
+          "file": "tests/database/release.test.ts",
+          "reasons": {
+            "native-fork": [
+              "native concurrent captures cannot exceed one invoice balance",
+              "native invoice allocation stays unique across different signed contracts",
+              "reopens a committed internal invoice through original SQL and the checked reader on another connection"
+            ]
+          }
+        },
+        {
+          "file": "tests/database/repair-persistence.test.ts",
+          "reasons": {
+            "native-mode": [
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > SIGKILL before reservation commit leaves absent receipt undetermined, never automatic recreation",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > SIGKILL in open creation transaction rolls back target but retains prior durable claim; no retry",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > account deletion committed during native preparation settings wait prevents target creation",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > all six guarded appends survive independent reader restart, never confer issue authority",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > an outstanding readiness intent blocks replacement UUIDs and remains private published evidence is unchanged",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > authenticated/anonymous/service roles have no table DML or trusted-writer execution",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > concurrent section reviewers at one sequence have exactly one winner",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > crash before target transaction leaves durable attempting and missing target UNDETERMINED",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > every fixture table is private/RLS forced; every FK has a tenant-leading index",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > expired JWT after real native lock wait denies final readiness append",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > forged snapshot, wrong revision/sequence and missing measurements fail closed",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > identical reservation UUID replays one immutable receipt; changed input/actor rejects",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > interrupted open readiness append retains UNKNOWN intent and rolls back evidence without retry",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > lost finish response is reconciled after process restart with exactly one target",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > maintenance change after durable claim prevents creation and preserves UNKNOWN",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > ordinary parent archive and forged customer/saved-line replacement cannot escape repair hold",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > ordinary save/duplicate/revise cannot bypass fixture bindings; checked save preserves source line",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > preparation is one-shot even for identical input; receipt reads never create targets",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > read-only exact-target reconciliation checks membership after its target lock wait without writes",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > readiness UUID replay is exact; actor and payload substitution reject",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > readiness intent is durable before append; lost response reconciles by exact request after process restart",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > referenced catalog changes stale retained history; unrelated company catalog does not",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > rejects current anonymous principal on append",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > rejects current banned principal on append",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > rejects current deleted principal on append",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > rejects current unconfirmed principal on append",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > rejects substituted source customer_id",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > rejects substituted source finding_id",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > rejects substituted source location_id",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > rejects substituted source report_id",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > reserved target collision stays UNKNOWN; no replacement or name search",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > reserves exact identities then creates one existing-engine draft for company 0",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > reserves exact identities then creates one existing-engine draft for company 1",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > reserves exact identities then creates one existing-engine draft for company 2",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > retains an exact existing issued job baseline without mutating or revising it",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > review/reservation/event/receipt rows are append-only even under fixture-owner DML",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > revocation ban during actual target lock wait denies readiness with zero receipt",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > revocation expiry during actual target lock wait denies readiness with zero receipt",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > revocation membership during actual target lock wait denies readiness with zero receipt",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > same-company current office staff can append under existing AAL1 role rules; field staff cannot",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > saved quantity/cost/scope change stales history and rejects old review without erasing it",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > stale maintenance revision rejects before reservation",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > stale plan and substituted baseline reject before reservation",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > tax policy changes invalidate prior confirmations and block current tax confirmation",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > tenant, field staff and AAL1 owner cannot read or prepare",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > two employees race the same source; exactly one immutable reservation wins",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > two same-actor identical requests serialize to the same reservation",
+              "native PostgreSQL17 · Workstream 2B repair reservations/readiness > valid but unrelated property/customer/report identities cannot be recombined"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "shard": 8,
+      "artifact": "https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46480100740/artifacts/15407757423",
+      "skipCount": 33,
+      "files": [
+        {
+          "file": "tests/database/commercial-invoice-caller-proposal.test.ts",
+          "reasons": {
+            "native-fork": [
+              "native actor B cannot release UNKNOWN with actor A receipt or rebind to a replacement command",
+              "native actor receipt substitution cannot clear original UNKNOWN",
+              "native command receipt substitution cannot clear original UNKNOWN",
+              "native committed ACK loss holds the shared connection lease across two participating client instances",
+              "native customer receipt substitution cannot clear original UNKNOWN",
+              "native hash receipt substitution cannot clear original UNKNOWN",
+              "native lost ACK reconciles only original actor and hash while case-alias replay remains held",
+              "native session withdrawal after receipt SQL returns cannot release hold or expose the result",
+              "native tenant receipt substitution cannot clear original UNKNOWN",
+              "native version receipt substitution cannot clear original UNKNOWN"
+            ]
+          }
+        },
+        {
+          "file": "tests/database/property-p1.test.ts",
+          "reasons": {
+            "native-fork": [
+              "native P1 cleanup lock timeout preserves state until supervised exact retry after verified rollback"
+            ]
+          }
+        },
+        {
+          "file": "tests/database/provider-expiry.test.ts",
+          "reasons": {
+            "native-fork": [
+              "native wall-clock expiration after actual lock waits > agreement binding expiry at binding wait denies even a read",
+              "native wall-clock expiration after actual lock waits > agreement binding expiry at organization wait denies even a read",
+              "native wall-clock expiration after actual lock waits > agreement binding expiry at portal wait denies even a read",
+              "native wall-clock expiration after actual lock waits > agreement binding expiry at signer wait denies even a read",
+              "native wall-clock expiration after actual lock waits > authorization expiry while payment authority is locked denies reservation",
+              "native wall-clock expiration after actual lock waits > domain expiry while email sender is locked prevents outbox preparation",
+              "native wall-clock expiration after actual lock waits > email workload expiry during its own capability lock wait is denied",
+              "native wall-clock expiration after actual lock waits > expired email domain after a customer FK wait rolls back outbox and audit",
+              "native wall-clock expiration after actual lock waits > expired finish leaves the existing pending attempt and audit unchanged",
+              "native wall-clock expiration after actual lock waits > intent expiry while payment authority is locked denies reservation",
+              "native wall-clock expiration after actual lock waits > post-DML checkpoint rolls back a reservation blocked inside an INSERT trigger",
+              "native wall-clock expiration after actual lock waits > sender expiry while email sender is locked prevents outbox preparation",
+              "native wall-clock expiration after actual lock waits > workload expiry at payment authorization lock denies reservation",
+              "native wall-clock expiration after actual lock waits > workload expiry at payment merchant lock denies reservation",
+              "native wall-clock expiration after actual lock waits > workload expiry at payment refund lock denies reservation",
+              "native wall-clock expiration after actual lock waits > workload expiry at payment workload lock denies reservation",
+              "native wall-clock expiration after actual lock waits > workload expiry while agreement binding is locked denies evidence",
+              "native wall-clock expiration after actual lock waits > workload expiry while agreement organization is locked denies evidence",
+              "native wall-clock expiration after actual lock waits > workload expiry while agreement portal is locked denies evidence",
+              "native wall-clock expiration after actual lock waits > workload expiry while agreement signer is locked denies evidence",
+              "native wall-clock expiration after actual lock waits > workload expiry while agreement workload is locked denies evidence",
+              "native wall-clock expiration after actual lock waits > workload expiry while email sender is locked prevents outbox preparation"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
