@@ -29,10 +29,54 @@ All three source bindings first diverge between PR #424 and the admitted Stage 2
 
 R8-4 owns shared Stage 2 diagnosis and any independent successor fix. R8-5 owns the approved SG-1 source binding and its admission. R8-3 owns the Foundation shard evidence and rerun. The original patch or exact reviewed binding manifest and diff are needed to establish the approved repair. All assertions and retained records are preserved on this branch.
 
-## Initial local diagnostic
+## Round 8 local diagnostic
 
-At the exact Round 7 candidate, the isolated checkout's physical permissions were reset to its Git index modes. The focused current run selected the nine named files from the five failed hosted shards and printed `Test Files  9 failed (9)` and `Tests  15 failed | 69 passed (84)`. The ordinary-CI buffer failure and Cycle 22 SHA-256 failure matched the hosted logs. Missing retained Git objects, including `72a5228b029a0fc52c06d9635f4e89ca096a76eb` and `23829f2995b113eb5426b0a5328e12624efd3be5`, stopped several Cycle 17 checks earlier than hosted. The focus run is a local diagnostic scope. Source-history hydration and canonical reruns are tracked independently.
+The focused rerun at `866351f842e779b4e57b98524cf15c55bb0bbd1f` used Node 24 and a lockfile install. The isolated checkout's physical permissions were restored from the Git index, and all advertised branch refs were fetched for the fixture history checks. The command selected the nine named files from the five failed shards.
 
-## Hosted follow-through
+```sh
+npm test -- --maxWorkers=2 \
+  tests/c17-current-launch-preparation.test.ts \
+  tests/v1-next-native-source.test.ts \
+  tests/c17-current-checker-proposal.test.ts \
+  tests/c17-current-closeout-consumer.test.ts \
+  tests/launch-caller-payment-integration.test.ts \
+  tests/c17-launch-integration-proposal.test.ts \
+  tests/cycle33-c17-closeout-source-admission.test.ts \
+  tests/program/cycle22-ci-delta-review.test.ts \
+  tests/program/cycle17-feature-evidence.test.ts
+```
 
-A push to `codex/r8-3` invokes the branch-enabled `Foundation checks` workflow at the pushed commit. The workflow runs the exact application matrix, three browser shards, preflight and a disposable PostgreSQL 17 service. The resulting branch run supplies a fresh observation for shards 1 through 8. Each failing shard closes when the shared repair is present at a verified commit and its full selected partition passes the native result and source-binding validator. The branch run is distinct from the canonical PR #424 evidence required by AG-6.
+```text
+ Test Files  9 failed (9)
+      Tests  4 failed | 80 passed (84)
+   Duration  51.92s (tests 98%, import 1%, transform 1%)
+```
+
+The four executed cases and five collection denials reproduced the hosted failure names and output in the table above. Before the history fetch, the same selection reported `Tests  15 failed | 69 passed (84)` and included missing retained Git objects `72a5228b029a0fc52c06d9635f4e89ca096a76eb` and `23829f2995b113eb5426b0a5328e12624efd3be5`. Those setup-related failures cleared after the fetch.
+
+A direct call to the C17 fixture's `verifyLineage()` returned `true`. `verifyContext()` then returned `AssertionError: Exact complete legacy or integrated C17 bundle required`. Four of five integrated file hashes matched. The C22 independent review matched all nine pinned author files and eight of nine current paths. The ordinary-CI composition matched both pinned author files and one of two current paths. Every observed current mismatch is accounted for in the binding table.
+
+## Round 8 hosted Foundation rerun
+
+GitHub's run page identifies `codex/r8-3` at `866351f842e779b4e57b98524cf15c55bb0bbd1f`. Both the branch ref and commit object resolved at that SHA before the run. The final evidence-only commit adds this record to the tested tree. [Round 8 run 46339741299](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46339741299) · [Tested commit](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/commit/866351f842e779b4e57b98524cf15c55bb0bbd1f)
+
+| Shard | Verdict | Native output and disposition                                                                                                                                                                                                                                                                                     |
+| ----- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1     | FAIL    | `Tests  1 failed \| 1584 passed \| 33 skipped (1618)`. One C17 assertion and one C17 suite denied collection. SG-1 consumes the exact reviewed C17 binding. [Job 141588313834](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46339741299/job/141588313834)                     |
+| 2     | PASS    | `Tests  1587 passed \| 82 skipped (1669)`. [Job 141588313826](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46339741299/job/141588313826)                                                                                                                                      |
+| 3     | PASS    | `Tests  1407 passed \| 106 skipped (1513)`. [Job 141588313788](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46339741299/job/141588313788)                                                                                                                                     |
+| 4     | PASS    | `Tests  1647 passed \| 5 skipped (1652)`. [Job 141588313458](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46339741299/job/141588313458)                                                                                                                                       |
+| 5     | FAIL    | `Tests  1 failed \| 1592 passed \| 3 skipped (1596)`. One ordinary-CI assertion and two C17 suites denied collection. SG-1 consumes both exact reviewed bindings. [Job 141588313715](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46339741299/job/141588313715)               |
+| 6     | FAIL    | `Tests  1466 passed \| 4 skipped (1470)`. Two C17 suites denied collection. SG-1 consumes the exact reviewed C17 binding. [Job 141588313850](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46339741299/job/141588313850)                                                       |
+| 7     | FAIL    | `Tests  1 failed \| 1490 passed \| 82 skipped (1573)`. The C22 test printed the expected and observed SHA-256 values shown above. SG-1 consumes the exact reviewed C22 binding. [Job 141588313916](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46339741299/job/141588313916) |
+| 8     | FAIL    | `Tests  1 failed \| 1699 passed \| 33 skipped (1733)`. The C17 assertion denied the same changed file. SG-1 consumes the exact reviewed C17 binding. [Job 141588313695](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46339741299/job/141588313695)                            |
+
+The hosted application matrix completed with **12,472 passed, 4 assertion failures, 348 skipped and 5 suites denied at collection**. All five failed shards reproduced the named checks and collection denials from the Round 7 logs above. The aggregate `verify` job printed `PREFLIGHT: success`, `APPLICATION: failure` and `BROWSER: success`, then exited 1. [Verify job](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46339741299/job/141595131146)
+
+Hosted candidate PostgreSQL 17 passed with `Test Files  29 passed (29)`, `Tests  740 passed | 1 skipped (741)` and `Duration  72.11s`. Preflight passed with `All matched files use Prettier code style!`, `Ran 105 tests in 1.170s`, `OK` and `"hostedActions": "NONE"`. [PostgreSQL job](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46339741299/job/141588313521) · [Preflight job](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46339741299/job/141588313530)
+
+The pinned browser shards recorded `202 passed (15.5m)`, `186 passed (13.6m)` and `194 passed (5.5m)`, for 582 total. Desktop, tablet and mobile each logged `TRACK: delivered_to_internal_sink was persisted with its recipient, invoice number, total and timestamp, and read back after reload` and `EXTERNAL REQUESTS: 0` in `INTERNAL_TEST_ONLY` mode. [Browser 1](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46339741299/job/141588313179) · [Browser 2](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46339741299/job/141588313815) · [Browser 3](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46339741299/job/141588313841)
+
+SG-1 remains with the holder of the original reviewed patch or exact binding manifest and diff. R8-4 and R8-5 verified the three source differences and left the binding checks intact. When the approved source bindings can be applied, the hosted GitHub holder must obtain a new Foundation run at the exact resulting candidate SHA and return the run URL, all application shard results, three browser shard results, preflight, and PostgreSQL. Passing evidence on each formerly failed shard requires both native results and the canonical exact-partition validator.
+
+The separate PR #424 canonical gate remains AG-6 and requires the hosted GitHub holder to complete HG-1. Its current PR head is `5699489e3015207f7a167b350776c129ae294198`. The Round 8 candidate branch rerun supplies Foundation evidence for its tested branch commit. [PR #424](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/pull/424)
