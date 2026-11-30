@@ -57,7 +57,7 @@ The three measured denial inputs were hashed directly from Git objects. The veri
 | `tests/program/test-git-history.test.ts`  | `92b9ca92254e83bf0d30b16e946022378ddac39cd28981092265eb8f66737dcb` | `08ccad8c22c64ba789dde109bf634a870f53324677f2c494bed0b3ba40eaca26` |
 | `tests/launch-foundation-trigger.test.ts` | `92868fb69631d8dfa5f79280efc61ce1a5a1f687ad61c316c1ae719fc7e47f`   | `7217a516dd9a93cebc15ba8f9f9ec49cc6e6d87bf2ecefe8b0233b9ed1c6324b` |
 
-R11-2 reported `Tests  1 failed | 52 passed (53)` on candidate `881aaf5` and `Tests  53 passed (53)` on the pinned PR control. It assigned recovery of the original patch or approval-bound manifest and full delta to David or the original R2-5 work-product holder.
+R11-2 reported `Tests  1 failed | 52 passed (53)` on candidate `881aaf5` and `Tests  53 passed (53)` on the pinned PR control. It assigned recovery of the original patch or approval-bound manifest and full delta to David or the original R2-5 work-product holder. [R11-2 SG-1 and payment admission](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/blob/d3f1b1ddaf7d0f3e6a184bc68192572ba2581ce3/docs/program/R11_2_SG1_AND_PAYMENT_ADMISSION.md)
 
 ## ACTION R11-4-LAND
 
@@ -96,11 +96,13 @@ R10-4 quoted the staging project metadata `requiresSSOTeamLogin: true`, `whichPr
 
 Round 11 freshly fetched the historical hosted job logs. Each quotes `docker pull postgres:17`, `Test Files  29 passed (29)` and `Tests  740 passed | 1 skipped (741)`.
 
-| Hosted disposable scope                                | Job log                                                                                                                                             |
-| ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Exact current PR #424 historical Foundation PostgreSQL | [Run 46126994231 / job 140923744749](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46126994231/job/140923744749) |
-| Round 10 candidate PostgreSQL                          | [Run 46361295605 / job 141656812550](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46361295605/job/141656812550) |
-| Round 9 candidate PostgreSQL cited in R10-4            | [Run 46350866462 / job 141623833663](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46350866462/job/141623833663) |
+| Hosted disposable scope                              | Checkout printed by the job                                     | Job log                                                                                                                                             |
+| ---------------------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Historical Foundation for PR #424 at head `5699489e` | `c01043b90b940aa52a28d8ee7f4dbaa9b36389ab`, GitHub PR merge ref | [Run 46126994231 / job 140923744749](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46126994231/job/140923744749) |
+| Round 10 candidate PostgreSQL                        | `881aaf5f1d8031c2362c18d4ed7172fe4e26ae96`                      | [Run 46361295605 / job 141656812550](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46361295605/job/141656812550) |
+| Round 9 candidate PostgreSQL cited in R10-4          | `25d86bcd641959df7599c0e4b97f4bd5c1b400b2`                      | [Run 46350866462 / job 141623833663](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46350866462/job/141623833663) |
+
+The historical PR job logged `HEAD is now at c01043b Merge 5699489e3015207f7a167b350776c129ae294198 into 461a9017b526dae9bc3a88577fd5ad5b1c71963e`. Round 11 fetched `refs/pull/424/merge` and confirmed its tree and the pinned head's both resolve `b67b2a51cf7de6bbc3d55d7c208ea26fa7cec287`. `git diff --exit-code` exited zero between the two commits.
 
 These meet the historical hosted disposable database regression scope. Fresh exact-head hosted CI consumes AG-6. Exact live-target PostgreSQL acceptance consumes AG-3 at the missing approved target criterion and live evidence step. David returns the precise criterion and the approved evidence from his signed-in session, or supplies access through the environment's secure secret settings for the approved read-only step.
 
