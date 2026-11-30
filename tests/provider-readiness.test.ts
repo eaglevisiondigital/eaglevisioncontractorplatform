@@ -604,3 +604,43 @@ it('sender DNS verification requires exact approved records and rejects duplicat
     ),
   ).rejects.toThrow(/scope denied/);
 });
+
+it('accepts the exact versionless provider DKIM key and rejects changed, duplicate or revoked keys', async () => {
+  const { verifyApprovedSenderDns } =
+    await import('../server/communications/dns');
+  const domain = 'company.example.test';
+  const config = {
+    domain,
+    spf: {
+      name: `send.${domain}`,
+      value: 'v=spf1 include:approved.example.test -all',
+    },
+    dkim: {
+      name: `resend._domainkey.${domain}`,
+      value: 'p=c3ludGhldGljLWtleQ==',
+    },
+    dmarc: { name: `_dmarc.${domain}`, value: 'v=DMARC1; p=quarantine' },
+  };
+  const verify = (dkim: string[][]) =>
+    verifyApprovedSenderDns(domain, config, async (name) => {
+      if (name === config.dkim.name) return dkim;
+      return [
+        [name === config.spf.name ? config.spf.value : config.dmarc.value],
+      ];
+    });
+  await expect(verify([['p=c3ludGhldG', 'ljLWtleQ==']])).resolves.toMatchObject(
+    {
+      spf: true,
+      dkim: true,
+      dmarc: true,
+    },
+  );
+  for (const records of [
+    [['p=Y2hhbmdlZA==']],
+    [[`v=DKIM1; ${config.dkim.value}`]],
+    [[config.dkim.value], [`v=DKIM1; ${config.dkim.value}`]],
+    [[config.dkim.value], ['p=']],
+  ]) {
+    await expect(verify(records)).resolves.toMatchObject({ dkim: false });
+  }
+});
