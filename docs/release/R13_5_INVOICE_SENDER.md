@@ -22,19 +22,24 @@ null
 ```sh
 env -i PATH="$PATH" EV_TEST_PG_SOCKET="$DISPOSABLE_PG_SOCKET" \
   node_modules/.bin/vitest run --maxWorkers 2 --reporter=verbose --no-color \
+  tests/database/release-sender-reply-to.test.ts \
   tests/database/release.test.ts \
   tests/communications-preparation.test.ts \
   tests/provider-readiness.test.ts
 ```
 
 ```text
-✓ tests/database/release.test.ts > email sender config cannot self-verify or inherit another company sender 37ms
-Test Files  3 passed (3)
-Tests  79 passed (79)
-Duration  1.57s (tests 82%, transform 10%, import 7%)
+✓ tests/database/release-sender-reply-to.test.ts > persists same-tenant Reply-To without inheriting another domain or claiming verification 45ms
+Test Files  4 passed (4)
+Tests  80 passed (80)
+Duration  2.18s (tests 90%, import 5%, transform 5%)
 ```
 
-`npm run migrations:check`, `npm run customer:check`, and `npm run customer:requests:check` returned exit 0. A source comparison confirmed that the SQL command copy changes the `configure_email` branch and one local variable. The existing regression checks persisted readback, explicit clearing, same-domain legacy updates, off-domain denial, cross-tenant denial, tenant domain changes and independent verification. [Database regression](../../tests/database/release.test.ts)
+`npm run migrations:check`, `npm run customer:check`, and `npm run customer:requests:check` returned exit 0. A source comparison confirmed that the SQL command copy changes the `configure_email` branch and one local variable. The new regression checks persisted readback, explicit clearing, same-domain legacy updates, off-domain denial, cross-tenant denial, tenant domain changes and independent verification. [Database regression](../../tests/database/release-sender-reply-to.test.ts)
+
+The first integration attempt modified `tests/database/release.test.ts`, which the invoice composition manifest pins byte-for-byte. The correction restored the predecessor blob `fa3c1015e9deaab7eb292f6517113d9ce37252c8` and moved sender coverage to the new test file. The protected manifest and checks retain their original bytes. [Invoice composition manifest](../LAUNCH_INVOICE_PAYMENT_COMPOSITION.json)
+
+On the corrected R13-5 checkout, Git-index file modes restored the environment's required `0644`. The retained Issue #388 guard returned `Test Files  2 passed (2)` and `Tests  21 passed (21)`. The separate four-file payment-admission run returned `Test Files  1 failed | 3 passed (4)` and `Tests  1 failed | 52 passed (53)`. Its sole remaining failure was `composes exact approved authors and NMI evidence without promotion or optional-source drift` with the carried SG-1 trigger-byte mismatch. [Round 12 admission scope and diagnosis](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/blob/b44d1163cece02a89e2e563ba95682838d387565/docs/program/R12_2_SG1_AND_PAYMENT_ADMISSION.md#full-payment-admission)
 
 **Step that remains on the platform.** The platform owner reviews the forward proposal for the exact authorized preview, obtains its route and deployment binding from the provisioner (AG-2), configures the intended tenant through the existing staff command and returns independent readback. Verification against the operational target remains AG-3 under David's authorized session or secure provisioning route. For the readback, use the approved tenant identifier and actor in the existing staff session. Keep the held inputs in that session. The client below represents the already initialized authorized staff client.
 
