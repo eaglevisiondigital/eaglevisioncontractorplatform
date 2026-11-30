@@ -16,10 +16,10 @@ The Round 8 payment and candidate-readiness records identify the same case and p
 
 **DIAGNOSED-AND-OWNED, SG-1.** The failing check is `tests/launch-caller-payment-integration.test.ts > composes exact approved authors and NMI evidence without promotion or optional-source drift`. Line 143 of the verifier compares the current ordinary-CI artifact bytes with the exact reviewed author. The caller verifier has Git blob `6ae6472991a28f7aa993504bef06b23767ceaa01` at both PR #424 and the candidate. The Stage 2 successor introduced an import of `originalFoundationWorkflow` and replaced two direct workflow reads in `tests/launch-foundation-trigger.test.ts`. The in-repository change is the byte mismatch observed by the payment and readiness selections.
 
-| Exact input | Bytes | SHA-256 of trigger test |
-| --- | ---: | --- |
+| Exact input                                                                              | Bytes | SHA-256 of trigger test                                            |
+| ---------------------------------------------------------------------------------------- | ----: | ------------------------------------------------------------------ |
 | Reviewed ordinary-CI author `5108f01369fc9d81e7cba3e8cb9100070e654aa6` and PR #424 input | 3,999 | `92868fb69631d8dfa5f79280efc61ce1a5a9a1f687ad61c316c1ae719fc7e47f` |
-| Stage 2 successor and R8-2 invoice candidate input | 4,070 | `7217a516dd9a93cebc15ba8f9f9ec49cc6e6d87bf2ecefe8b0233b9ed1c6324b` |
+| Stage 2 successor and R8-2 invoice candidate input                                       | 4,070 | `7217a516dd9a93cebc15ba8f9f9ec49cc6e6d87bf2ecefe8b0233b9ed1c6324b` |
 
 The fresh four-file payment-admission run used Node 24.22.3, Vitest 5.0.5, the lockfile and two workers. The files were `tests/launch-caller-payment-integration.test.ts`, `tests/launch-invoice-payment-source.test.ts`, `tests/payment-ack-source-admission.test.ts` and `tests/invoice-caller-migration-source.test.ts`. Restoring the checked-in physical file modes and obtaining the public author history removed checkout-only denials. The candidate test run read the R8-2 checkout. Comparing the R8-2 and R8-6 trees returned seven release records and no application, test, or lockfile changes. The control used a detached checkout of exact PR #424 at `5699489e3015207f7a167b350776c129ae294198` and the same lockfile.
 
