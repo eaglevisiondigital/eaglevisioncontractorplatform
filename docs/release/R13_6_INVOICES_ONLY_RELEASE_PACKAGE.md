@@ -1,0 +1,71 @@
+# Saul 2 Paul invoices-only release package
+
+**Prepared and unexecuted.** Release scope is Saul 2 Paul Builders LLC, DBA Saul 2 Paul Builders and Gutters. DT holds the ship decision for an exact eligible source, tenant and clean production target. Record business addresses, tenant IDs, service bindings and authorized recipients in the restricted release record. [Round 12 package](R12_6_INVOICES_ONLY_RELEASE_PACKAGE.md)
+
+## Ordered preconditions and launch
+
+| Step                                                    | Actor and action                                                                                                                                                                                                                                                                                                                                            | Required evidence                                                                                                                                                                                        |
+| ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1. Recover and execute the invoice verification         | DT or the original Round 12 record holder supplies the exact unexecuted procedure, inputs and fixture or target. Release QA and David execute INVOICE-13 on its reviewed sandbox or rehearsal target before release authorization. Reconcile an ambiguous outcome from retained evidence and preserve the one-attempt boundary.                             | Original procedure excerpt, command and complete output. Separately verifiable payment source, invoice binding and invoice release results.                                                              |
+| 2. Qualify the source and operations                    | Repository Actions, protected-source and writer operators execute the Issue #388 sequence in order. The source owner and David resolve the approved bindings and release-line admission. David supplies the independently evidenced D1–D3 acceptance record.                                                                                                | Exact-head all-jobs canonical gate, promoted source, scoped writer acceptance, release-line admission at 53/53, resolved test dispositions, and custody acceptance.                                      |
+| 3. Read back tenant sender and sending service          | Platform owner applies the approved From, display name and Reply-To in the exact authorized preview, then reads all three back with the revision and tenant binding. David confirms the intended Resend account. The Resend holder locates or creates the exact domain in that account and obtains its status, capability and generated records for review. | Durable three-field preview readback, approved tenant-to-service binding, exact generated records, and reviewed verifier compatibility.                                                                  |
+| 4. Publish and verify DNS and controlled deliverability | Client-side DNS owner publishes the approved SPF, DKIM and DMARC set and confirms reporting policy through David. Authorized QA compares live DNS with the approved set, verifies sending is enabled in Resend, and verifies a single controlled, non-invoice probe as described below.                                                                     | Complete lookup values match the approved set. Resend reports the bound domain verified with sending enabled. Controlled inbox proof quotes all three authentication passes and records inbox placement. |
+| 5. Authorize the exact launch                           | DT reviews the completed release gates and records the ship word with the approved source and target.                                                                                                                                                                                                                                                       | Dated authorization, exact source, tenant and clean target, and pointers to evidence for each release gate.                                                                                              |
+| 6. Record the recovery baseline                         | Release operator and operations owner capture the approved pre-launch deployment, database and access state, sender revision, dispatch hold, queue state and rollback references.                                                                                                                                                                           | Approved recovery snapshot and readback confirming customer access and invoice dispatch are held.                                                                                                        |
+| 7. Install the approved invoices-only release           | Release and database operators install the exact source and accepted writer/grants on the approved target, holding customer access and invoice dispatch throughout smoke checks.                                                                                                                                                                            | Deployment ID, exact source and tenant binding, verified writer grants and signed operating acceptance.                                                                                                  |
+| 8. Verify the live tenant with dispatch held            | Authorized QA verifies Auth/MFA, scoped roles/revocation, isolation, writer operation, payment guards and the live three-field sender readback. If sender revision, domain/account or mail path changed, repeat the controlled non-invoice probe before enabling dispatch.                                                                                  | Live readback equals the approved identity and provider binding, controlled deliverability evidence still applies or is refreshed, isolation passes, and card charge and capture are denied.             |
+| 9. Enable invoice-only issuance and dispatch            | Release operator enables the approved tenant scope. Billing operator creates and dispatches the first approved live invoice once after the hold conditions are clear. David owns client communication.                                                                                                                                                      | Scoped invoice reference, immutable create and send receipts, accepted provider message ID, persisted delivery status and absence of duplicate dispatch.                                                 |
+
+## Deliverability verification
+
+1. The authorized Resend holder returns the complete generated record set for the exact bound sending domain, including the SPF Return-Path, generated DKIM selector and public key, plus any provider-specified Return-Path MX or CNAME. The DNS owner confirms the full DMARC value and reporting mailbox through David. Use the provider readback and the approved policy as the expected values. The platform owner tests those exact formats with the candidate verifier. Its previous bare DKIM example returned `Approved authenticated DNS configuration required`. If the returned record layout reproduces that result, qualify verifier support before publication. Keep existing inbound mail routing. [Sender evidence](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/blob/e00a44050cedca53826e2492bde9e20d8c904cf5/docs/release/R13_5_INVOICE_SENDER.md#resend-and-dns-record-set)
+2. After publication, authorized QA runs the following lookups for the applicable records and compares the complete values. Join consecutive TXT segments within the same record and compare the full value. Check provider-supplied MX priority or CNAME target when relevant. [Resend domain read](https://resend.com/docs/api-reference/domains/get-domain)
+
+   ```sh
+   dig +short TXT "${SPF_FQDN:?approved SPF name required}"
+   dig +short TXT "${DKIM_FQDN:?approved DKIM name required}"
+   dig +short TXT "${DMARC_FQDN:?approved DMARC name required}"
+   dig +short MX "${RESEND_RETURN_PATH_FQDN:?approved Return-Path required}"
+   dig +short CNAME "${RESEND_RETURN_PATH_FQDN:?approved Return-Path required}"
+   ```
+
+3. Verify the exact provider domain returns `verified` with sending enabled. David confirms an address controlled by authorized QA. Prepare the non-invoice probe in the approved configuration, then submit it once in the verified provider account with invoice dispatch held. Record timestamp, provider message ID and sender revision. [Resend send schema](https://resend.com/docs/api-reference/emails/send-email)
+
+   ```sh
+   jq -en \
+     --arg from "${INVOICE_SENDER_NAME:?} <${INVOICE_FROM_ADDRESS:?}>" \
+     --arg reply_to "${INVOICE_REPLY_TO:?}" \
+     --arg inbox "${CONFIRMED_CONTROLLED_INBOX:?}" \
+     --arg reference "${DELIVERABILITY_PROBE_REFERENCE:?}" \
+     '{from: $from, reply_to: $reply_to, to: [$inbox],
+       subject: ("Invoice sender authentication probe " + $reference),
+       text: "Controlled mail authentication probe. No invoice is attached."}'
+   ```
+
+4. The inbox holder quotes `Authentication-Results` with `spf=pass` for the approved envelope sender, `dkim=pass` for the approved aligned signing domain and `dmarc=pass` for the agreed From domain. Verify From, display name, Reply-To and inbox placement. The billing operator uses that verified sending configuration for the first live invoice.
+
+## Rollback
+
+1. The release operator holds issuance and dispatch, freezes pending sends and disables the newly enabled entry points. Record the control-state readback.
+2. The operations owner reconciles pending invoice and send outcomes by invoice ID, outbox key and provider receipt. Preserve immutable receipts and audit records. Hold `UNKNOWN` outcomes for read-only reconciliation and do not retry dispatch.
+3. Release and database operators restore the reviewed pre-launch deployment, sender revision, access controls and scoped grants using the approved baseline. The client DNS owner handles an approved DNS rollback through David as needed.
+4. Authorized QA verifies dispatch holds, exact pre-launch scope, isolation, payment guard denials and rollback evidence. Provide the linked record to DT and David.
+
+Provider acceptance is the invoice dispatch point of no return. David owns any necessary client-facing correction in the approved process.
+
+## Post-release verification
+
+| Check                    | Pass criterion                                                                                                                                                                                                                                                                                             |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Live sender readback     | The exact tenant and current approved revision return the three durable identity values and approved domain/account binding.                                                                                                                                                                               |
+| Before the first invoice | The controlled probe proves inbox placement and SPF, DKIM and DMARC PASS for the configuration now used.                                                                                                                                                                                                   |
+| First live invoice       | The tenant-scoped invoice can be read after authorized creation. There is exactly one provider-accepted dispatch, a linked immutable send receipt and a persisted linked delivery status.                                                                                                                  |
+| Scope and funds          | Other tenants cannot read the invoice or receipt. The live tenant denies card charge and capture, with no funds event under this release.                                                                                                                                                                  |
+| First operating day      | At launch and end of day, the operator reconciles queue age, provider acceptance/delivery, bounces, complaints, duplicate or `UNKNOWN` outcomes, webhook lag, tenant denials and funds events. Hold dispatch for unexplained `UNKNOWN`, absent or duplicate receipts, isolation anomalies or funds events. |
+
+## Refresh from Round 12
+
+- Adds INVOICE-13 as a precondition, with original procedure retrieval and the three separate verification results required before release authorization.
+- Records the disposable PostgreSQL three-field sender readback from the proposed Reply-To repair. The connected tenant readback and the exact Resend binding and generated records remain release preconditions. [R13-5 sender evidence](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/blob/e00a44050cedca53826e2492bde9e20d8c904cf5/docs/release/R13_5_INVOICE_SENDER.md)
+- Retains the client-side DNS publication and controlled deliverability sequence ahead of the first live invoice. Exact generated records and the approved DMARC reporting policy supply the expected lookup values.
+- Retains the exact-source evidence, dispatch hold, approved rollback baseline and first-day operating checks. No package step was executed in Round 13.
