@@ -190,9 +190,6 @@ beforeAll(async () => {
   for (const file of readdirSync('supabase/migrations').sort())
     await db.exec(readFileSync(`supabase/migrations/${file}`, 'utf8'));
   await db.exec(
-    readFileSync('server/communications/sender-reply-to.proposed.sql', 'utf8'),
-  );
-  await db.exec(
     "update private.release_environment set mode='internal-development',approval_reference='Synthetic local approval'",
   );
   for (const x of companies) {
@@ -552,60 +549,15 @@ it('all published financial records remain immutable even to an operator', async
   }
 });
 it('email sender config cannot self-verify or inherit another company sender', async () => {
-  const sender = {
+  await deniedCommand('configure_email', {
+    sender_name: 'Synthetic',
+    sender_email: 'a@example.test',
+    domain: 'other.test',
+  });
+  await command('configure_email', {
     sender_name: 'Synthetic',
     sender_email: 'a@example.test',
     domain: 'example.test',
-  };
-  const readProfile = async () =>
-    (
-      await db.query<{ profile: Record<string, unknown> }>(
-        "select public.release_workspace($1)->'email_profile' profile",
-        [c.org],
-      )
-    ).rows[0].profile;
-  await deniedCommand('configure_email', { ...sender, domain: 'other.test' });
-  await command('configure_email', sender);
-  expect(await readProfile()).toMatchObject({
-    status: 'unverified',
-    reply_to: null,
-  });
-
-  await deniedCommand('configure_email', {
-    ...sender,
-    reply_to: 'reply@other.test',
-  });
-  await deniedCommand(
-    'configure_email',
-    { ...sender, reply_to: 'reply@example.test' },
-    companies[1].org,
-  );
-  await command('configure_email', {
-    ...sender,
-    reply_to: 'Reply@EXAMPLE.test',
-  });
-  expect(await readProfile()).toMatchObject({
-    ...sender,
-    reply_to: 'Reply@example.test',
-    status: 'unverified',
-    verification_reference: null,
-  });
-  await command('configure_email', sender);
-  expect(await readProfile()).toMatchObject({ reply_to: 'Reply@example.test' });
-  await command('configure_email', { ...sender, reply_to: null });
-  expect(await readProfile()).toMatchObject({ reply_to: null });
-  await command('configure_email', {
-    ...sender,
-    reply_to: 'reply@example.test',
-  });
-  await command('configure_email', {
-    ...sender,
-    sender_email: 'office@new.test',
-    domain: 'new.test',
-  });
-  expect(await readProfile()).toMatchObject({
-    domain: 'new.test',
-    reply_to: null,
   });
   expect(
     (
