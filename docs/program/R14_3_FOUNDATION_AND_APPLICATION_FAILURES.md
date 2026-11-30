@@ -106,3 +106,5 @@ The five suites each denied collection with `AssertionError: Exact complete lega
 The R12-to-R13 native local delta is three additional passing assertions and two fewer failed assertions. Two assertions passed under the corrected umask, and the standalone sender test added one case. The hosted matrix adds the sender pass. Native skips and collection denials were unchanged in both matrices. [R13-2 matrix and deltas](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/blob/506f27e1f0c594586bbb0587128de11c81d06bf0/docs/program/R13_2_TEST_FAILURES.md#native-application-partition-reconciliation)
 
 No R14-3 approval card was posted. A passing exact-candidate gate requires the SG-1 correction and complete hosted evidence. The skip register requires the original task artifact.
+
+[Full-matrix timeout and isolated control evidence](R14_3_APPLICATION_TIMEOUT_ADDENDUM.md)
