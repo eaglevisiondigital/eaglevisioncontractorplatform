@@ -18,6 +18,8 @@ The original prep or blocker sheet is a record gap. The R2-6 task holder supplie
 
 The public substitute currency check compared PR #424 with the retained Round 6 custody branch, the Round 9 promotion review, the Round 9 consolidated candidate, and the canonical CI fix. `git diff --exit-code` returned `0` with no diff for all four comparisons across `docs/program/CYCLE33_V1_D1_RETURN_FORM.md`, `docs/program/CYCLE33_V1_OWNER_DECISION.md`, and `docs/FIRST_CONTRACTOR_INVOICE_BOUNDARY.json`. The D1 form retains `UNASSIGNED`, `NOT SUPPLIED`, and `PENDING`. [Round 6 custody record](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/blob/51a446f540c952c04d23257507e2776074b2308b/docs/ROUND_6_CUSTODY_STATUS.md) · [PR #424](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/pull/424)
 
+After R10-2 and R10-4 landed their evidence records, `git diff --exit-code` again returned `0` with no diff for the three files against each GitHub-fetched branch. Both the PR #424 head and its source branch resolved to `5699489e3015207f7a167b350776c129ae294198`. The public custody forms needed no refresh. [R10-2](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/commit/98f7a6b4b7437b7a39d74150fd6e6a7d73cdffcc) · [R10-4](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/commit/f82ec3df07c6fafe00f6a3df77cec317a29f90e5)
+
 ## Custody statement
 
 | Item | State | Stop and clearing action |
