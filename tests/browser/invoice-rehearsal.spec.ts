@@ -72,7 +72,8 @@ test('creates, sends and tracks an invoice through the durable internal inbox', 
     outcome: 'delivered_to_internal_sink',
     mode: 'INTERNAL_TEST_ONLY',
   });
-  expect(receipt.body).toMatch(/Total: \$[\d,.]+/);
+  const totalLine = receipt.body.match(/^Total: \$[\d,.]+$/m)?.[0];
+  expect(totalLine).toBeDefined();
   expect(Number.isNaN(Date.parse(receipt.sentAt))).toBe(false);
   await expect(
     page.getByRole('button', { name: /payment|card|deposit/i }),
@@ -82,7 +83,16 @@ test('creates, sends and tracks an invoice through the durable internal inbox', 
   ).toHaveCount(0);
   expect(externalRequests).toEqual([]);
   console.info(
-    'TRACK: delivered_to_internal_sink was persisted with its recipient, invoice number, total and timestamp, and read back after reload',
+    'TRACK:',
+    JSON.stringify({
+      invoiceNumber: receipt.invoiceNumber,
+      recipient: receipt.recipient,
+      subject: receipt.subject,
+      totalLine,
+      outcome: receipt.outcome,
+      mode: receipt.mode,
+      sentAt: receipt.sentAt,
+    }),
   );
   console.info('EXTERNAL REQUESTS: 0');
 });
