@@ -75,13 +75,38 @@ The subsequent attempt endpoint returned `run_attempt: 3`, `status: in_progress`
 
 ### Attempt 3 final disposition
 
-<!-- HG1_TERMINAL_START -->
-**Interim evidence. Attempt 3 is in progress.** Foundation `verify` is still in `Run npm run check`. Its conclusion has yet to be issued by GitHub. `postgres17` finished at `14:55:16Z` with `success` in 3m42s. The decoded log records `Test Files  29 passed (29)`, `Tests  740 passed | 1 skipped (741)`, and `Duration  77.59s (tests 98%, import 1%, transform 1%)`. This snapshot carries no terminal HG-1 verdict. [Attempt 3](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46126994231/attempts/3) · [PostgreSQL job 142730252705](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46126994231/job/142730252705)
+**GATE NOT PASS (RUN CANCELLED, DIAGNOSED).** AG-6's authenticated host grant remains **CLEARED**. Its successful canonical run requirement remains unmet. GitHub recorded attempt 3 as terminal with permanent `conclusion: cancelled` at the exact approved head. The protected-source maintainer and authorized Actions holder own the Stage 2 package below. The original R2-5 archive holder and protected-source maintainer own SG-1 qualification before an admitted successor's full validation. This round submitted one all-jobs rerun and followed it to this terminal record. [Attempt 3](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46126994231/attempts/3)
 
 ```json
-{"conclusion":null,"head_sha":"5699489e3015207f7a167b350776c129ae294198","id":46126994231,"run_attempt":3,"run_started_at":"2026-12-01T14:51:27Z","status":"in_progress","updated_at":"2026-12-01T14:51:35Z"}
+{"conclusion":"cancelled","event":"pull_request","head_sha":"5699489e3015207f7a167b350776c129ae294198","html_url":"https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46126994231","id":46126994231,"path":".github/workflows/ci.yml","run_attempt":3,"run_started_at":"2026-12-01T14:51:27Z","status":"completed","updated_at":"2026-12-01T15:36:52Z"}
 ```
-<!-- HG1_TERMINAL_END -->
+
+The overall elapsed time was 45m25s. GitHub reported both configured jobs started and reached terminal status.
+
+| Canonical job | Recorded conclusion | Time (UTC) | Evidence |
+| --- | --- | --- | --- |
+| Foundation `verify` | `cancelled` | `14:51:34` to `15:36:51`, 45m17s | `Run npm run format:check` was `success`. `Run npm run check` was `cancelled` from `14:53:01` to `15:36:47` (43m46s). `Run npm run staging:plan`, Chromium installation and `Run npm run test:browser` each `skipped`. [Job 142730252512](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46126994231/job/142730252512) |
+| `postgres17` | `success` | `14:51:34` to `14:55:16`, 3m42s | `Run npx vitest run tests/database` `success`. Decoded log `Test Files 29 passed (29)`, `Tests 740 passed \| 1 skipped (741)`, `Duration 77.59s (tests 98%, import 1%, transform 1%)`. [Job 142730252705](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46126994231/job/142730252705) |
+
+The authenticated `GET /check-runs/142730252512/annotations` returned `The job has exceeded the maximum execution time of 45m0s` and `The operation was canceled.` The workflow's committed `timeout-minutes: 45` applied during `npm test` within `npm run check`. This is evidence of the job execution limit. The decoded Foundation log records the generated PR checkout `HEAD is now at c01043b Merge 5699489e3015207f7a167b350776c129ae294198 into 461a9017b526dae9bc3a88577fd5ad5b1c71963e`. [Foundation job log and annotations](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/actions/runs/46126994231/job/142730252512)
+
+```text
+2026-12-01T14:58:03.4852289Z  ✓ tests/cycle24-independent-integration-review.test.ts (54 tests) 224224ms
+2026-12-01T14:58:03.5319704Z      ✓ brand 0 native correction and material review remain the original cost and priority sources 25237ms
+2026-12-01T15:36:40.7281438Z  ✓ tests/cycle33-v1-source-admission.test.ts (109 tests) 4484ms
+2026-12-01T15:36:47.2024736Z ##[error]The operation was canceled.
+2026-12-01T15:36:48.4382246Z Terminate orphan process: pid (2385) (npm run check)
+2026-12-01T15:36:48.4651955Z Terminate orphan process: pid (2599) (npm test)
+```
+
+The case that first failed at 30,116ms in attempt 2 passed in attempt 3 at 25,237ms. Both attempts still reached the explicit 45-minute limit with application work active. The variance in that named test is independent of whether the serial job hit the cap. Attempt 3 produced no terminal application aggregate and its canonical browser steps were skipped. PostgreSQL repeated the exact-PR 740/1 result and stayed separate from the 741/1 fallback scope. Stage 2 separates the serial work into bounded jobs and its earlier failures have their own evidence below. The qualified Stage 2 admission package remains with the protected-source maintainer and authorized Actions holder. Issue #388 stops at canonical validation.
+
+The authenticated post-run repository reads returned the following. [PR #424](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/pull/424) · [Issue #388](https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/issues/388)
+
+```json
+{"draft":true,"head_sha":"5699489e3015207f7a167b350776c129ae294198","merged":false,"number":424,"state":"open"}
+{"number":388,"state":"open"}
+```
 
 ### Coverage and prior Foundation comparison
 
