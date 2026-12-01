@@ -4,7 +4,7 @@
 
 ## Original record intake
 
-At open, ACTION INVOICE-16 was **retrieval failed with recorded cause**. The resolved `codex/r16-2` ref and commit matched `570a61fe28941979bcf2076ba1d77b265ba5b43c`. Its record states, “The accessible record does not establish the original invocation, target eligibility or prior-attempt disposition. Round 16 made zero connected invoice or provider calls.” Its signed-in task intake recorded HTTP `403` with the body `Domain forbidden`. [Round 16 handoff and original task locator](R16_2_INVOICE_VERIFICATION.md#action-invoice-16--resume-invoice-15-at-authenticated-task-intake)
+At open, ACTION INVOICE-16 was **retrieval failed with recorded cause**. The resolved `codex/r16-2` ref and commit matched `570a61fe28941979bcf2076ba1d77b265ba5b43c`. Its record states, “The accessible record does not establish the original invocation, target eligibility or prior-attempt disposition. Round 16 made zero connected invoice or provider calls.” Its request to the Codex task route returned HTTP `403` with the body `Domain forbidden`. [Round 16 handoff and original task locator](R16_2_INVOICE_VERIFICATION.md#action-invoice-16--resume-invoice-15-at-authenticated-task-intake)
 
 | Round 17 route | Observed result | Original record disposition |
 | --- | --- | --- |
