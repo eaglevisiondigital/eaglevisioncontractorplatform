@@ -1,4 +1,3 @@
-import { originalFoundationWorkflow } from '../../scripts/foundation-workflow-history.mts';
 import { describe, expect, it, vi } from 'vitest';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -91,7 +90,9 @@ describe('Cycle16 one shared source host and retained design', () => {
   });
   it('keeps approved UI/artwork and original Foundation workflow byte-identical', () => {
     expect(
-      createHash('sha256').update(originalFoundationWorkflow()).digest('hex'),
+      createHash('sha256')
+        .update(readFileSync('.github/workflows/ci.yml'))
+        .digest('hex'),
     ).toBe('df337433bfde1768ccbe396326793559f21113aa7c24e37fbd5955c4c29f87be');
     const css = text('src/components/workflows/daily-guide-search.css');
     expect(css).toContain('.daily-guide-search');

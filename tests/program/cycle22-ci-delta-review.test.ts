@@ -1,4 +1,3 @@
-import { originalFoundationWorkflow } from '../../scripts/foundation-workflow-history.mts';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { createHash } from 'node:crypto';
 import {
@@ -353,7 +352,7 @@ it('independent delta source admission pins every reviewed correction byte and r
       ),
     ).toBe(file.sha256);
   }
-  expect(sha(originalFoundationWorkflow())).toBe(
+  expect(sha(readFileSync('.github/workflows/ci.yml'))).toBe(
     'df337433bfde1768ccbe396326793559f21113aa7c24e37fbd5955c4c29f87be',
   );
 });
