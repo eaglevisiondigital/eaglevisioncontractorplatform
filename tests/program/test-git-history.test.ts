@@ -1,4 +1,3 @@
-import { originalFoundationWorkflow } from '../../scripts/foundation-workflow-history.mts';
 import { afterAll, expect, it, vi } from 'vitest';
 import {
   execFileSync,
@@ -634,7 +633,9 @@ it('Vite adds only globalSetup and preserves the frozen Foundation workflow and 
     current.replace("    globalSetup: ['tests/setup/git-history.ts'],\n", ''),
   ).toBe(original);
   expect(
-    createHash('sha256').update(originalFoundationWorkflow()).digest('hex'),
+    createHash('sha256')
+      .update(readFileSync('.github/workflows/ci.yml'))
+      .digest('hex'),
   ).toBe('df337433bfde1768ccbe396326793559f21113aa7c24e37fbd5955c4c29f87be');
 });
 it('an actual shallow pull-request merge checkout preserves detached HEAD while all-heads restores parent source history', () => {
