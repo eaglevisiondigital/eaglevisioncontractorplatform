@@ -1,4 +1,3 @@
-import { originalFoundationWorkflow } from '../../scripts/foundation-workflow-history.mts';
 import { expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -11,7 +10,7 @@ const load = () =>
   JSON.parse(readFileSync('docs/program/CYCLE14_DELIVERY_INDEX.json', 'utf8'));
 
 it('changes only the finite Foundation budget, retaining every prior validation byte', () => {
-  const workflow = originalFoundationWorkflow().toString();
+  const workflow = readFileSync('.github/workflows/ci.yml', 'utf8');
   expect(workflow.match(/timeout-minutes: 45/g)).toHaveLength(1);
   expect(
     createHash('sha256')

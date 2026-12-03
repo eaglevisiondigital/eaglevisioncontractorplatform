@@ -1,4 +1,3 @@
-import { originalFoundationWorkflow } from '../scripts/foundation-workflow-history.mts';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
@@ -35,7 +34,7 @@ function requireExactTriggerOnly(value: string) {
 
 it('collects the launch successor through the existing supplement with every job byte unchanged', () => {
   requireExactTriggerOnly(retained382);
-  expect(originalFoundationWorkflow().toString()).toBe(
+  expect(readFileSync('.github/workflows/ci.yml', 'utf8')).toBe(
     original('.github/workflows/ci.yml'),
   );
 });
@@ -73,7 +72,7 @@ function requireCurrentTriggerOnly(value: string) {
 }
 it('collects the exact invoice checker launch base with all path and job bytes unchanged', () => {
   requireCurrentTriggerOnly(readFileSync(path, 'utf8'));
-  expect(originalFoundationWorkflow().toString()).toBe(
+  expect(readFileSync('.github/workflows/ci.yml', 'utf8')).toBe(
     execFileSync(
       'git',
       [
