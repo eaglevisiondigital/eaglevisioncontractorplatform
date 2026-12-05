@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { readCycle13File } from './check-cycle13-integrity.mjs';
 import { validateCycle20Manifest } from './check-cycle20-integrity.mjs';
 import {
+  cycle25SourcePorts,
   admitCycle25Source,
   admitCycle33V1Published,
 } from './cycle25-source-lineage.mjs';
@@ -78,10 +79,7 @@ export function cycle21PackagePaths(module, component) {
     `docs/program/CYCLE21_${module.toUpperCase().replaceAll('-', '_')}.md`,
   ];
 }
-const readGit = (commit, path) =>
-  execFileSync('git', ['show', `${commit}:${path}`], {
-    maxBuffer: 4 * 1024 * 1024,
-  });
+const readGit = cycle25SourcePorts.git;
 /** Check immutable original evidence before the finite reviewed source-only forwards.
  * Retained-manifest callers must still check their own exact path/author inventory. */
 export function validateCycle21PublishedSource(
