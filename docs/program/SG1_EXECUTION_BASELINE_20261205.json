@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "target": "5bcffbf1e361a71b31d64ea3e874f1c0c36db550",
+  "tree": "5462f7f2cab2336538d46c8f9b24a2024f5e0129",
+  "changes": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "before": {
+        "mode": "100644",
+        "sha256": "e00bae6f47721393d56e3073b47644849ba2fdb3fdddbe9260fd182774edec00"
+      },
+      "after": {
+        "mode": "100644",
+        "sha256": "df337433bfde1768ccbe396326793559f21113aa7c24e37fbd5955c4c29f87be"
+      }
+    },
+    {
+      "path": "scripts/check-c17-custody-inputs.mjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "sha256": "bdcc7eb0a39539fa3e1da76414cc636449b04c7d09680b9c4ae07e105632e8eb"
+      }
+    },
+    {
+      "path": "scripts/check-cycle21.mjs",
+      "before": {
+        "mode": "100644",
+        "sha256": "9f13e5ceeef43f095ce0105a0a3323d8dae9e8e30216d19b08a1e90b2116c1f4"
+      },
+      "after": {
+        "mode": "100644",
+        "sha256": "d562041cd72a344ed2a7f61c8a45f6162c2b1974807c959550d22c90d74e46b4"
+      }
+    },
+    {
+      "path": "scripts/check-cycle22.mjs",
+      "before": {
+        "mode": "100644",
+        "sha256": "7a53aaa66a7c2924cddf8020c5189f02d3b2822b6f4f69b02d7a217a8a62d9ea"
+      },
+      "after": {
+        "mode": "100644",
+        "sha256": "8abb9bffe4147bec71f94a7bdb6d761f50660b8b61d50526efef7ecc00a32226"
+      }
+    },
+    {
+      "path": "scripts/check-cycle23.mjs",
+      "before": {
+        "mode": "100644",
+        "sha256": "3362f30fc57674891f9801d0801e670cea372d1dae61b0c6272d09a66bc61dca"
+      },
+      "after": {
+        "mode": "100644",
+        "sha256": "28cbad21e9064ff1e386d99911eac090ffd162ae68a507620839c8420f3ccadc"
+      }
+    },
+    {
+      "path": "scripts/check-cycle24.mjs",
+      "before": {
+        "mode": "100644",
+        "sha256": "6769a1a9583da4ba1e24a22c3b587840fed6c6030bc6fb82444cef4e358c62e7"
+      },
+      "after": {
+        "mode": "100644",
+        "sha256": "4ed8baec4e1b7abc3f3ff86cc88c590b3497c3bfb7ff2ac12fcc1c7e2f71562f"
+      }
+    },
+    {
+      "path": "scripts/foundation-workflow-history.mts",
+      "before": {
+        "mode": "100644",
+        "sha256": "6c36966da1a03c1778d62d58b0e7ce9bc6719f5de52c057927a3de07b26b8c6d"
+      },
+      "after": null
+    },
+    {
+      "path": "tests/cycle17-integration.test.ts",
+      "before": {
+        "mode": "100644",
+        "sha256": "cd0e4b436f644b8693dd3abe5ae25babacd44f1bc2ee1f1f0f9482aa08203129"
+      },
+      "after": {
+        "mode": "100644",
+        "sha256": "46747ffb4188b925fa2a64250be069a32e126fc72befac8918028f7594840d9a"
+      }
+    },
+    {
+      "path": "tests/cycle33-foundation-evidence.test.ts",
+      "before": {
+        "mode": "100644",
+        "sha256": "d137a1c14e8e42c2cdea48b21a2faceab1cff9a39297dfd6815fdec5c6694df1"
+      },
+      "after": {
+        "mode": "100644",
+        "sha256": "c4842bdd7a34925cb7c2ab227f4ba88a00271af04f725230505021f45a3daa09"
+      }
+    },
+    {
+      "path": "tests/launch-foundation-trigger.test.ts",
+      "before": {
+        "mode": "100644",
+        "sha256": "7217a516dd9a93cebc15ba8f9f9ec49cc6e6d87bf2ecefe8b0233b9ed1c6324b"
+      },
+      "after": {
+        "mode": "100644",
+        "sha256": "92868fb69631d8dfa5f79280efc61ce1a5a9a1f687ad61c316c1ae719fc7e47f"
+      }
+    },
+    {
+      "path": "tests/program/cycle14-feature-evidence.test.ts",
+      "before": {
+        "mode": "100644",
+        "sha256": "5f28f68febcffc38b8b869631fce9587943052679b60ca21342532fcff73c760"
+      },
+      "after": {
+        "mode": "100644",
+        "sha256": "a907c5e6d4c2d3fd6323ab09fdc0a9a4bffb5e54360eb0d49c6bb9285217611b"
+      }
+    },
+    {
+      "path": "tests/program/cycle15-feature-evidence.test.ts",
+      "before": {
+        "mode": "100644",
+        "sha256": "a5ad75dcad6bca8040f5362fe9b66b4949387470593bd3844a68af9974352fb2"
+      },
+      "after": {
+        "mode": "100644",
+        "sha256": "bc4acb79d737a935798a46e1de3dfa938a67793fcc684806d2b88b1770595c34"
+      }
+    },
+    {
+      "path": "tests/program/cycle16-composition.test.ts",
+      "before": {
+        "mode": "100644",
+        "sha256": "99fe2117597cc97afb376ac2751781732afb433d528285900b93004bbe28f0e4"
+      },
+      "after": {
+        "mode": "100644",
+        "sha256": "1c38abc6cce32172e69bd8271fbf5b2488783aac84dd9b1c89aa36ddbb6ac145"
+      }
+    },
+    {
+      "path": "tests/program/cycle16-feature-evidence.test.ts",
+      "before": {
+        "mode": "100644",
+        "sha256": "2e41905bdb5175c5d975a931820a3d585ca64eb73a8b4b2566e3709ab83ca96e"
+      },
+      "after": {
+        "mode": "100644",
+        "sha256": "0a35d08bb14a336aea9772b4fd62977b58a0cb3312a3818392e81d35a56d5dc4"
+      }
+    },
+    {
+      "path": "tests/program/cycle17-composition.test.ts",
+      "before": {
+        "mode": "100644",
+        "sha256": "d907606b238804f70b93f55e483c4983becacf2a76b38028e74676db51dfbc3d"
+      },
+      "after": {
+        "mode": "100644",
+        "sha256": "2c5159282001affbf6b8ec5d351b0f3864dad36111a4f10892f95a5b21f9aa83"
+      }
+    },
+    {
+      "path": "tests/program/cycle17-feature-evidence.test.ts",
+      "before": {
+        "mode": "100644",
+        "sha256": "b8bda0098ee198ff0b5d28485b7f4028db280699fa1f069a883b530491262e3f"
+      },
+      "after": {
+        "mode": "100644",
+        "sha256": "016609f7f4b964cd4f793f82d51a7b0122734f7c8b7211024d6d963f7a028dbf"
+      }
+    },
+    {
+      "path": "tests/program/cycle18-composition.test.ts",
+      "before": {
+        "mode": "100644",
+        "sha256": "4f769017ebe4c08134c4842d15a308ee5fd24c7d3d7fc20e99ee4c8ef2f04b11"
+      },
+      "after": {
+        "mode": "100644",
+        "sha256": "73de9f9c002beea4d4d18ded4b59be0d5a4e0d51d3c81058cea31f816204bc2e"
+      }
+    },
+    {
+      "path": "tests/program/cycle22-ci-delta-review.test.ts",
+      "before": {
+        "mode": "100644",
+        "sha256": "5a6c74648a76644f8d50bc84690972df5bcbbce0f93ed54093df682359aeefc5"
+      },
+      "after": {
+        "mode": "100644",
+        "sha256": "6648907ce27c8b5643d9fa5d90b4e36521d57aef16c2e8e765bf285946701ed4"
+      }
+    },
+    {
+      "path": "tests/program/test-git-history.test.ts",
+      "before": {
+        "mode": "100644",
+        "sha256": "08ccad8c22c64ba789dde109bf634a870f53324677f2c494bed0b3ba40eaca26"
+      },
+      "after": {
+        "mode": "100644",
+        "sha256": "92b9ca92254e83bf0d30b16e946022378ddac39cd28981092265eb8f66737dcb"
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "path": "tests/cycle17-integration.test.ts",
+      "before": {
+        "mode": "100644",
+        "sha256": "cd0e4b436f644b8693dd3abe5ae25babacd44f1bc2ee1f1f0f9482aa08203129"
+      },
+      "after": {
+        "mode": "100644",
+        "sha256": "46747ffb4188b925fa2a64250be069a32e126fc72befac8918028f7594840d9a"
+      }
+    },
+    {
+      "path": "tests/launch-foundation-trigger.test.ts",
+      "before": {
+        "mode": "100644",
+        "sha256": "7217a516dd9a93cebc15ba8f9f9ec49cc6e6d87bf2ecefe8b0233b9ed1c6324b"
+      },
+      "after": {
+        "mode": "100644",
+        "sha256": "92868fb69631d8dfa5f79280efc61ce1a5a9a1f687ad61c316c1ae719fc7e47f"
+      }
+    },
+    {
+      "path": "tests/program/test-git-history.test.ts",
+      "before": {
+        "mode": "100644",
+        "sha256": "08ccad8c22c64ba789dde109bf634a870f53324677f2c494bed0b3ba40eaca26"
+      },
+      "after": {
+        "mode": "100644",
+        "sha256": "92b9ca92254e83bf0d30b16e946022378ddac39cd28981092265eb8f66737dcb"
+      }
+    }
+  ],
+  "baseline": {
+    "kind": "OWNER_COMMISSIONED_NEW_BASELINE",
+    "repository": "eaglevisiondigital/eaglevisioncontractorplatform",
+    "sourceRef": "refs/heads/codex/r20-5",
+    "targetTree": "ff929a5667b4330e3a52bd3a6e5bd3f52be8a98d",
+    "commit": "2aadeccc7b1596e1914c193fd9fd865a046e8820",
+    "patchSha256": "a683daecb767154820d4c65ce730f0238346f7a071c53c234e7e2e6603ce5995",
+    "commitOrder": [
+      {
+        "pullRequest": 606,
+        "reviewedSourceCommit": "a23aed8f9545b55a762bd5137a625e514c6d58c6",
+        "appliedCommit": "2d73bc27d2ac1961b89d388b7276bbb70374eaac",
+        "patchSha256": "c221e89e1e0385c43a149be77619d564170649964284c4e0a84c928460c96b8a"
+      },
+      {
+        "pullRequest": 602,
+        "reviewedSourceCommit": "b1b3417d066888109a2c163b1fa206809be1e99f",
+        "appliedCommit": "2aadeccc7b1596e1914c193fd9fd865a046e8820",
+        "patchSha256": "f5c539e58505b11cd115facc863ff43f486c343bb99aed66f62431b6e4080a15",
+        "reviewedComparator": "5699489e3015207f7a167b350776c129ae294198"
+      }
+    ],
+    "workflow": {
+      "path": ".github/workflows/ci.yml",
+      "blob": "198f068c05c78fa9a8bc3d69d126e560d7228abf",
+      "sha256": "df337433bfde1768ccbe396326793559f21113aa7c24e37fbd5955c4c29f87be"
+    },
+    "dependencyLock": {
+      "path": "package-lock.json",
+      "blob": "c46c7a7fcd1970705337b6ebd1e9b817478e845b"
+    }
+  },
+  "authority": {
+    "owner": "David Fowler",
+    "date": "2026-12-05",
+    "brief": "engineer-bundle-contractor-sg1-execution-20261205.md",
+    "briefSha256": "f902ca8e7705d187df6d44b955e7cf33b2b041668da5a3f0ce670ddd92d9b18c",
+    "rulings": [1, 2, 4],
+    "disposition": "COMMISSIONED_AND_PENDING_INDEPENDENT_ADMISSION",
+    "reviewRecord": "https://github.com/eaglevisiondigital/eaglevisioncontractorplatform/pull/605"
+  },
+  "independentAdmission": {
+    "status": "PENDING",
+    "approvalReceipt": null
+  },
+  "stagedIntakeVerifier": {
+    "commit": "cb7faa367924827b83a915dc6e51827f07140f25",
+    "path": "scripts/verify-r15-4-sg1-intake.mjs",
+    "blob": "597431c3431e2a0ef1e8fc9d6e0f9e3400d16bf3"
+  }
+}
