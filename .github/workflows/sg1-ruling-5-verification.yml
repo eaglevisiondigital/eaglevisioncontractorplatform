@@ -1,0 +1,316 @@
+name: SG-1 ruling 5 exact-source parallel verification
+on:
+  push:
+    branches: ['verify/sg1-ruling-5-20261207']
+permissions:
+  contents: read
+concurrency:
+  group: sg1-ruling-5-verification-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c01043b90b940aa52a28d8ee7f4dbaa9b36389ab
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the exact original PR checkout and frozen workflow
+        run: |
+          test "$(git rev-parse HEAD)" = c01043b90b940aa52a28d8ee7f4dbaa9b36389ab
+          test "$(git rev-parse 'HEAD^{tree}')" = b67b2a51cf7de6bbc3d55d7c208ea26fa7cec287
+          test "$(git rev-parse HEAD:.github/workflows/ci.yml)" = 198f068c05c78fa9a8bc3d69d126e560d7228abf
+          git diff --quiet HEAD --
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.16'
+      - run: npm ci
+      - run: >-
+          python -m pip install --require-hashes --only-binary=:all:
+          -r recovery/monterey/requirements.lock
+      - run: npm run format:check
+      - name: Run the original check commands outside the application matrix
+        run: |
+          node --input-type=module <<'NODE'
+          import {readFileSync} from 'node:fs';
+          import {requireCheckScript} from './scripts/cycle33-foundation-evidence.mjs';
+          requireCheckScript(JSON.parse(readFileSync('package.json')).scripts.check);
+          NODE
+          npm run lint
+          npm run typecheck
+          npm run types:check
+          npm run migrations:check
+          npm run property:check
+          npm run customer:check
+          npm run customer:requests:check
+          npm run customer:broker:check
+          npm run features:check
+          npm run test:recovery
+          npm run build
+      - run: npm run staging:plan
+  application:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        # Retain the exact native partitions and the declared #424 skip counts.
+        include:
+          - { shard: 1, declared_skips: 33 }
+          - { shard: 2, declared_skips: 82 }
+          - { shard: 3, declared_skips: 106 }
+          - { shard: 4, declared_skips: 5 }
+          - { shard: 5, declared_skips: 3 }
+          - { shard: 6, declared_skips: 4 }
+          - { shard: 7, declared_skips: 82 }
+          - { shard: 8, declared_skips: 33 }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c01043b90b940aa52a28d8ee7f4dbaa9b36389ab
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the exact original PR checkout and frozen workflow
+        run: |
+          test "$(git rev-parse HEAD)" = c01043b90b940aa52a28d8ee7f4dbaa9b36389ab
+          test "$(git rev-parse 'HEAD^{tree}')" = b67b2a51cf7de6bbc3d55d7c208ea26fa7cec287
+          test "$(git rev-parse HEAD:.github/workflows/ci.yml)" = 198f068c05c78fa9a8bc3d69d126e560d7228abf
+          git diff --quiet HEAD --
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.16'
+      - run: npm ci
+      - run: >-
+          python -m pip install --require-hashes --only-binary=:all:
+          -r recovery/monterey/requirements.lock
+      - run: node scripts/cycle33-foundation-evidence.mjs plan application ${{ matrix.shard }}
+      # Four-worker timeouts moved across shards in the original and launch runs.
+      - name: Run the complete application partition
+        run: >-
+          npm test -- --shard=${{ matrix.shard }}/8 --maxWorkers=2
+          --reporter=default --reporter=json
+          --reporter=./scripts/cycle33-foundation-reporter.mjs
+          --outputFile=artifacts/foundation/application-${{ matrix.shard }}/results.json
+      - name: Bind the evidence validator to the two-worker execution plan
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync, writeFileSync} from 'node:fs';
+          const source = readFileSync('scripts/cycle33-foundation-evidence.mjs', 'utf8');
+          const original = 'maxWorkers: 4,';
+          assert.equal(source.split(original).length, 2);
+          writeFileSync('node_modules/.sg1-ruling-5-evidence.mjs',
+            source.replace(original, 'maxWorkers: 2,'));
+          NODE
+      - name: Validate the original application shard and declared skips
+        env:
+          SHARD: ${{ matrix.shard }}
+          DECLARED_SKIPS: ${{ matrix.declared_skips }}
+        run: |
+          node node_modules/.sg1-ruling-5-evidence.mjs validate application "$SHARD"
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const verified = JSON.parse(readFileSync(
+            'artifacts/foundation/application-' + process.env.SHARD + '/verified.json', 'utf8'));
+          assert.equal(verified.declared_skipped, Number(process.env.DECLARED_SKIPS));
+          console.log(JSON.stringify({shard: verified.index, files: verified.selected.length,
+            passed: verified.passed, skipped: verified.declared_skipped}));
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sg1-ruling-5-application-${{ matrix.shard }}
+          path: artifacts/foundation/application-${{ matrix.shard }}/
+          retention-days: 7
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c01043b90b940aa52a28d8ee7f4dbaa9b36389ab
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the exact original PR checkout and frozen workflow
+        run: |
+          test "$(git rev-parse HEAD)" = c01043b90b940aa52a28d8ee7f4dbaa9b36389ab
+          test "$(git rev-parse 'HEAD^{tree}')" = b67b2a51cf7de6bbc3d55d7c208ea26fa7cec287
+          test "$(git rev-parse HEAD:.github/workflows/ci.yml)" = 198f068c05c78fa9a8bc3d69d126e560d7228abf
+          git diff --quiet HEAD --
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/cycle33-foundation-evidence.mjs plan browser ${{ matrix.shard }}
+      - env:
+          PLAYWRIGHT_JSON_OUTPUT_NAME: artifacts/foundation/browser-${{ matrix.shard }}/results.json
+        run: npx playwright test --shard=${{ matrix.shard }}/3 --reporter=list,json
+      - run: node scripts/cycle33-foundation-evidence.mjs validate browser ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sg1-ruling-5-browser-${{ matrix.shard }}
+          path: artifacts/foundation/browser-${{ matrix.shard }}/
+          retention-days: 7
+  postgres17:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: ev_test
+          POSTGRES_PASSWORD: synthetic-ci-only
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ev_test -d postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      EV_TEST_PG_CI: 'true'
+      EV_CUSTOMER_REQUEST_BROWSER: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c01043b90b940aa52a28d8ee7f4dbaa9b36389ab
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the exact original PR checkout and frozen workflow
+        run: |
+          test "$(git rev-parse HEAD)" = c01043b90b940aa52a28d8ee7f4dbaa9b36389ab
+          test "$(git rev-parse 'HEAD^{tree}')" = b67b2a51cf7de6bbc3d55d7c208ea26fa7cec287
+          test "$(git rev-parse HEAD:.github/workflows/ci.yml)" = 198f068c05c78fa9a8bc3d69d126e560d7228abf
+          git diff --quiet HEAD --
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: node scripts/prepare-ci-db.mjs
+      - run: npm run types:check
+      - run: npx playwright install --with-deps chromium
+      - name: Run and validate the original PostgreSQL 17 test scope
+        run: |
+          mkdir -p artifacts/postgres17
+          npx vitest run tests/database --reporter=default --reporter=json --outputFile=artifacts/postgres17/results.json
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync, writeFileSync} from 'node:fs';
+          const report = JSON.parse(readFileSync('artifacts/postgres17/results.json', 'utf8'));
+          const counts = {
+            source: 'c01043b90b940aa52a28d8ee7f4dbaa9b36389ab',
+            tree: 'b67b2a51cf7de6bbc3d55d7c208ea26fa7cec287',
+            files: report.testResults.length,
+            passed: report.numPassedTests,
+            failed: report.numFailedTests,
+            skipped: report.numPendingTests + report.numTodoTests,
+          };
+          assert.equal(report.success, true);
+          assert.deepEqual([counts.files, counts.passed, counts.failed, counts.skipped], [29, 740, 0, 1]);
+          console.log(JSON.stringify(counts));
+          writeFileSync('artifacts/postgres17/summary.json', JSON.stringify(counts) + '\n');
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sg1-ruling-5-postgres17
+          path: artifacts/postgres17/
+          retention-days: 7
+  coverage:
+    if: always()
+    needs: [preflight, application, browser, postgres17]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c01043b90b940aa52a28d8ee7f4dbaa9b36389ab
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the exact original PR checkout and frozen workflow
+        run: |
+          test "$(git rev-parse HEAD)" = c01043b90b940aa52a28d8ee7f4dbaa9b36389ab
+          test "$(git rev-parse 'HEAD^{tree}')" = b67b2a51cf7de6bbc3d55d7c208ea26fa7cec287
+          test "$(git rev-parse HEAD:.github/workflows/ci.yml)" = 198f068c05c78fa9a8bc3d69d126e560d7228abf
+          git diff --quiet HEAD --
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: sg1-ruling-5-*
+          path: artifacts/verification
+          merge-multiple: false
+      - name: Bind the evidence validator to the two-worker execution plan
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync, writeFileSync} from 'node:fs';
+          const source = readFileSync('scripts/cycle33-foundation-evidence.mjs', 'utf8');
+          const original = 'maxWorkers: 4,';
+          assert.equal(source.split(original).length, 2);
+          writeFileSync('node_modules/.sg1-ruling-5-evidence.mjs',
+            source.replace(original, 'maxWorkers: 2,'));
+          NODE
+      - name: Verify job status and exact application, browser, and PostgreSQL coverage
+        env:
+          JOBS: ${{ toJSON(needs) }}
+        run: |
+          mkdir -p artifacts/foundation
+          for kind in application browser; do
+            for shard in artifacts/verification/sg1-ruling-5-"$kind"-*; do
+              cp -a "$shard" "artifacts/foundation/${shard##*/sg1-ruling-5-}"
+            done
+          done
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync, writeFileSync} from 'node:fs';
+          const {postgres17, ...foundation} = JSON.parse(process.env.JOBS);
+          assert.equal(postgres17.result, 'success');
+          const pg = JSON.parse(readFileSync('artifacts/verification/sg1-ruling-5-postgres17/summary.json'));
+          assert.deepEqual([pg.source, pg.tree, pg.files, pg.passed, pg.failed, pg.skipped],
+            ['c01043b90b940aa52a28d8ee7f4dbaa9b36389ab', 'b67b2a51cf7de6bbc3d55d7c208ea26fa7cec287', 29, 740, 0, 1]);
+          writeFileSync('artifacts/foundation/job-results.json',
+            JSON.stringify(Object.fromEntries(Object.entries(foundation).map(([name, job]) => [name, job.result]))));
+          NODE
+          node node_modules/.sg1-ruling-5-evidence.mjs combine
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync, writeFileSync} from 'node:fs';
+          const foundation = JSON.parse(readFileSync('artifacts/foundation/combined.json'));
+          const postgres = JSON.parse(readFileSync('artifacts/verification/sg1-ruling-5-postgres17/summary.json'));
+          assert.equal(foundation.application.files_or_cases, 471);
+          assert.equal(foundation.application.declared_skipped, 348);
+          assert.equal(foundation.browser.files_or_cases, 579);
+          writeFileSync('artifacts/foundation/coverage.json',
+            JSON.stringify({foundation, postgres}, null, 2) + '\n');
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sg1-ruling-5-complete-coverage
+          path: artifacts/foundation/coverage.json
+          retention-days: 7
