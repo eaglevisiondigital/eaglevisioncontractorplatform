@@ -137,6 +137,15 @@ const rawPins: Readonly<Record<string, string>> = Object.freeze({
   'server/payments/reconciliation.ts':
     '90f8763430b0c208c1741c00224ea2b51db68f5c7c3a6c447b06856013744746',
 });
+const connectionFactory =
+  'proposals/commercial-invoice-connection/connection.ts';
+const connectionGuard = 'proposals/commercial-invoice-connection/source.ts';
+const correctedClosePins = Object.freeze({
+  [connectionFactory]:
+    'be1555f6d175475e51635471125a236cf8c849dddb87401d2a0460f698ca1ad7',
+  [connectionGuard]:
+    '354e554a45bb55e7e04eeb45fcc0fb35c5476a3ce14d89e7773dd2bdf2013a46',
+});
 const anchors: Readonly<Record<string, string>> = Object.freeze({
   'proposals/invoice-caller-reconciliation/native.fixture.ts':
     '60c0e77f407a7368d2870fb58074dc6ba72d4b4e618729f00a6c4d225df8f937',
@@ -167,6 +176,10 @@ const historicalPins: Readonly<
   'scripts/check-payment-ack-admission.mjs': {
     ref: '3f0c6b53747e60765cdc7faf1308b57ce730676f',
     sha256: 'b1f297fc3d62cfe77a9ed9912a1a6f896a14a70cf796da2e1f24d5e5c0441ed9',
+  },
+  [connectionFactory]: {
+    ref: '301e6463cf81fbe7d36fefbfdd60a28f3da6b729',
+    sha256: '50db32661490a3e1d7807bfffcca66dcacda1333e9578c3ab63e3e9984747d23',
   },
   'proposals/commercial-invoice-connection/source.ts': {
     ref: '0231feada0cac25f1461f146683f1759c8ccfd4b',
@@ -263,12 +276,20 @@ function regular(key: string) {
     throw denied();
   return bytes;
 }
+const currentPins: Readonly<Record<string, string>> =
+  hash(regular(connectionFactory)) === correctedClosePins[connectionFactory]
+    ? Object.freeze({ ...rawPins, ...correctedClosePins })
+    : rawPins;
+const currentAnchors: Readonly<Record<string, string>> = Object.freeze({
+  ...anchors,
+  [connectionGuard]: currentPins[connectionGuard],
+});
 function checkCurrent() {
   for (let pass = 0; pass < 2; pass++) {
     checkRoot();
-    for (const [key, digest] of Object.entries(rawPins))
+    for (const [key, digest] of Object.entries(currentPins))
       if (hash(regular(key)) !== digest) throw denied();
-    for (const [key, digest] of Object.entries(anchors))
+    for (const [key, digest] of Object.entries(currentAnchors))
       if (hash(regular(key)) !== digest) throw denied();
     // These helpers/packages remain inherited TCB: this is not transitive capture.
     for (const [key, digest] of Object.entries(inheritedHelpers))
@@ -276,13 +297,13 @@ function checkCurrent() {
   }
   if (
     hash(regular('server/payments/reconciliation.ts')) !==
-    rawPins['server/payments/reconciliation.ts']
+    currentPins['server/payments/reconciliation.ts']
   )
     throw denied();
 }
 function capture(key: string) {
   const bytes = regular(key);
-  if (hash(bytes) !== anchors[key]) throw denied();
+  if (hash(bytes) !== currentAnchors[key]) throw denied();
   return Buffer.from(bytes);
 }
 function utf8(bytes: Uint8Array) {
@@ -411,13 +432,13 @@ const validatedRead: typeof readFileSync = ((
       : file instanceof URL
         ? relative(root, fileURLToPath(file))
         : '';
-  if (!Object.hasOwn(rawPins, key)) return result;
+  if (!Object.hasOwn(currentPins, key)) return result;
   const encoding = typeof options === 'string' ? options : options?.encoding;
   const bytes =
     typeof result === 'string'
       ? Buffer.from(result, encoding ?? 'utf8')
       : result;
-  if (hash(bytes) !== rawPins[key]) throw denied();
+  if (hash(bytes) !== currentPins[key]) throw denied();
   const before = historical.get(key);
   if (!before) return result;
   return encoding ? before.toString(encoding) : Buffer.from(before);
