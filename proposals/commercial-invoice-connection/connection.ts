@@ -369,7 +369,10 @@ export async function prepareDisposableInvoiceConnection(
           if (JSON.stringify(parameters) !== JSON.stringify(expected))
             throw unknown();
         }
+        // A close can win either await. Never dispatch or inspect a retired lease.
+        if (closed || cleanupUnknown) throw unavailable();
         const result = await originalQuery<T>(text, parameters);
+        if (closed || cleanupUnknown) throw unavailable();
         await roleCurrent();
         checkSource();
         if (closed) throw unavailable();

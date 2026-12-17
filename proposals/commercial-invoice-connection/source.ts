@@ -233,7 +233,7 @@ const current592Frame: Readonly<Record<string, string>> = Object.freeze({
 const closeCleanupFrame: Readonly<Record<string, string>> = Object.freeze({
   ...current592Frame,
   'proposals/commercial-invoice-connection/connection.ts':
-    'ea65546cee29bb980da8aca15b85a8614175accc5398ba0c601157c389334972',
+    'be1555f6d175475e51635471125a236cf8c849dddb87401d2a0460f698ca1ad7',
 });
 const manifestDigests = Object.freeze([
   'f50ec528254010660a31676d542d425e22731154a362d7ade6d6b7774efc9126',

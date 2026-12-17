@@ -142,9 +142,9 @@ const connectionFactory =
 const connectionGuard = 'proposals/commercial-invoice-connection/source.ts';
 const correctedClosePins = Object.freeze({
   [connectionFactory]:
-    'ea65546cee29bb980da8aca15b85a8614175accc5398ba0c601157c389334972',
+    'be1555f6d175475e51635471125a236cf8c849dddb87401d2a0460f698ca1ad7',
   [connectionGuard]:
-    '43e7243e2273a63c2f2dea826f635aafb78333e9ff1b621df9aa2f9a09e5cd61',
+    '354e554a45bb55e7e04eeb45fcc0fb35c5476a3ce14d89e7773dd2bdf2013a46',
 });
 const anchors: Readonly<Record<string, string>> = Object.freeze({
   'proposals/invoice-caller-reconciliation/native.fixture.ts':

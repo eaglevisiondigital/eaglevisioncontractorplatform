@@ -29,7 +29,10 @@ function observeClose(close: Promise<void>) {
 
 // Reset the module before each fixture because unknown cleanup permanently
 // quarantines its current instance. All imports and source checks remain real.
-async function fixture(cleanup?: ReturnType<typeof cleanupGate>) {
+async function fixture(
+  cleanup?: ReturnType<typeof cleanupGate>,
+  onQuery?: (text: string) => void,
+) {
   vi.resetModules();
   const { CustomerBrokerAuth } = await import('../server/customer/broker-auth');
   const { prepareDisposableInvoiceConnection: prepare } =
@@ -103,6 +106,7 @@ async function fixture(cleanup?: ReturnType<typeof cleanupGate>) {
       params?: unknown[],
     ) {
       queryCalls++;
+      onQuery?.(text);
       let row: Record<string, unknown>;
       if (text.includes('pg_roles')) {
         row = {
@@ -343,4 +347,55 @@ it('keeps unknown cleanup and issuance held across authorization withdrawal', as
     writes: [command],
     receiptReads: [],
   });
+});
+
+// The caller checks session scope after hashing and once more before issuing.
+// Each scope query has a role check before and after it. Queue close between
+// completion of the final role check and resumption of the awaiting query.
+it('does not dispatch an issue when close wins the role-check continuation', async () => {
+  const gate = cleanupGate();
+  let hashed = false;
+  let scopes = 0;
+  let rolesAfterScope = 0;
+  let closing: Promise<void> | undefined;
+  const f = await fixture(gate, (text) => {
+    if (text.includes(' request_hash')) hashed = true;
+    if (!hashed) return;
+    if (text.includes('pg_stat_activity')) scopes++;
+    if (scopes === 2 && text.includes('pg_roles') && ++rolesAfterScope === 2) {
+      queueMicrotask(() =>
+        queueMicrotask(() => {
+          closing = f.close();
+        }),
+      );
+    }
+  });
+  await expect(f.issuer.issue(f.identity.command)).rejects.toThrow('UNKNOWN');
+  expect(closing).toBeDefined();
+  expect(f.close()).toBe(closing);
+  gate.finish('verified');
+  await closing;
+  expect(f.writes).toEqual([]);
+  expect(f.cleanup()).toEqual({ attempts: 1, state: 'verified' });
+  expect(f.issuer.status()).toBe('UNKNOWN');
+});
+
+// A receipt arriving after close must not prompt another SQL query on a
+// possibly destroyed (or newly leased) backend.
+it('does not query a closed lease after an in-flight receipt read returns', async () => {
+  const afterClose: string[] = [];
+  let closing: Promise<void> | undefined;
+  const f = await fixture(undefined, (text) => {
+    if (closing) afterClose.push(text);
+    if (text.includes('private.commercial_invoice_issued_read('))
+      closing = f.close();
+  });
+  await expect(f.issuer.issue(f.identity.command)).rejects.toThrow('UNKNOWN');
+  await expect(f.issuer.reconcile()).rejects.toThrow('UNKNOWN');
+  expect(closing).toBeDefined();
+  await closing;
+  expect(f.receiptReads).toEqual([f.identity.command]);
+  expect(f.writes).toEqual([f.identity.command]);
+  expect(f.issuer.status()).toBe('UNKNOWN');
+  expect(afterClose).toEqual([]);
 });
