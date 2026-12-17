@@ -229,6 +229,12 @@ const current592Frame: Readonly<Record<string, string>> = Object.freeze({
   'server/payments/reconciliation.ts':
     '90f8763430b0c208c1741c00224ea2b51db68f5c7c3a6c447b06856013744746',
 });
+// Exact close correction on the current raw frame.
+const closeCleanupFrame: Readonly<Record<string, string>> = Object.freeze({
+  ...current592Frame,
+  'proposals/commercial-invoice-connection/connection.ts':
+    'ea65546cee29bb980da8aca15b85a8614175accc5398ba0c601157c389334972',
+});
 const manifestDigests = Object.freeze([
   'f50ec528254010660a31676d542d425e22731154a362d7ade6d6b7774efc9126',
   '93f1d88a9f614504e5647a8d12b0f49f6a5f0e86218b267f8659ecbbabf469dc',
@@ -306,11 +312,13 @@ export function assertConnectionSources(): void {
       /* A complete alternative, never mixed pins. */
     }
   }
-  try {
-    exactFrame(current592Frame, manifestDigests[1]);
-    return;
-  } catch {
-    /* The current raw alternative must also match completely. */
+  for (const frame of [current592Frame, closeCleanupFrame]) {
+    try {
+      exactFrame(frame, manifestDigests[1]);
+      return;
+    } catch {
+      /* Each current raw alternative must match completely. */
+    }
   }
   throw denied();
 }

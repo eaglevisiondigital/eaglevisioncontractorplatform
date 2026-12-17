@@ -433,18 +433,23 @@ export async function prepareDisposableInvoiceConnection(
         busy = false;
       }
     };
-    const close = async () => {
-      if (closed) return;
+    let closePromise: Promise<void> | undefined;
+    const close = (): Promise<void> => {
+      if (closePromise) return closePromise;
       closed = true;
-      try {
-        await destroy();
-      } catch {
-        cleanupUnknown = true;
-        throw unavailable();
-      }
-      if (physicalKey && physical.get(physicalKey) === ownerToken)
-        physical.delete(physicalKey);
-      leased.delete(originalSql);
+      // Record the outcome before invoking the cleanup port.
+      closePromise = Promise.resolve().then(async () => {
+        try {
+          await destroy();
+        } catch {
+          cleanupUnknown = true;
+          throw unavailable();
+        }
+        if (physicalKey && physical.get(physicalKey) === ownerToken)
+          physical.delete(physicalKey);
+        leased.delete(originalSql);
+      });
+      return closePromise;
     };
     const finishDraft = (
       value: CommercialDraft,
