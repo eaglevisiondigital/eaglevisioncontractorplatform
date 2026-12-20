@@ -56,9 +56,11 @@
     "@js-temporal/polyfill": "0.5.1",
     "@supabase/supabase-js": "2.118.0",
     "pdf-lib": "1.17.1",
+    "pg": "8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "sharp": "0.35.5"
+    "sharp": "0.35.5",
+    "stripe": "23.4.0"
   },
   "devDependencies": {
     "@aws-sdk/client-dynamodb": "3.1165.0",
@@ -79,7 +81,6 @@
     "eslint-plugin-react-hooks": "7.1.1",
     "eslint-plugin-react-refresh": "0.5.7",
     "globals": "17.13.0",
-    "pg": "8.23.1",
     "prettier": "3.9.10",
     "supabase": "2.121.0",
     "typescript": "6.0.3",
