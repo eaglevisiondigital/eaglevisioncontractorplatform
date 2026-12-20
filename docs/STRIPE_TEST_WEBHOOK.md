@@ -2,7 +2,7 @@
 
 The draft Netlify function `stripe-webhook` accepts `POST /api/webhooks/stripe` on an unpublished, site-bound staging Deploy Preview. It accepts one Stripe sandbox's direct-account snapshot events. Connect, organization, thin and live events are outside its scope.
 
-The Stripe SDK verifies the raw request body and the v1 signature with a five-minute window. The receiver also checks future timestamps, rejects duplicate JSON members and requires `livemode` to be the boolean `false`. The handler takes tenant and merchant identity only from server configuration. It passes the event ID and SHA-256 digest to the existing private sandbox inbox. It never charges, refunds, updates an invoice, sends a receipt or forwards a payload.
+The receiver verifies Stripe's v1 HMAC-SHA256 signature over the timestamp and raw body with a timing-safe comparison and a five-minute window. It also checks future timestamps, rejects duplicate JSON members and requires `livemode` to be the boolean `false`. The handler takes tenant and merchant identity only from server configuration. It passes the event ID and SHA-256 digest to the existing private sandbox inbox. It never charges, refunds, updates an invoice, sends a receipt or forwards a payload.
 
 ## Configuration for a reviewed staging build
 

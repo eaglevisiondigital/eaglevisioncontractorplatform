@@ -77,7 +77,7 @@ export default async function handler(request: Request, context: Context) {
     const raw = await boundedBytes(new Response(request.body), 65536);
     event = verifyStripeTestEvent(raw, signature, secret);
   } catch {
-    // SDK errors can include the original payload and signature.
+    // Do not expose or log payloads, signatures or parser errors.
     return reply(400);
   }
 

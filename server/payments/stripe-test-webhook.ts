@@ -1,6 +1,6 @@
-import Stripe from 'stripe';
+import { createHmac } from 'node:crypto';
 import { ProviderControl } from '../providers/control';
-import { digestPattern, sha256 } from '../providers/safety';
+import { constantEqual, digestPattern, sha256 } from '../providers/safety';
 import type { GatewaySql } from './postgres-store';
 import { decodePaymentResponse } from './response-json';
 
@@ -15,31 +15,34 @@ export function verifyStripeTestEvent(
   signature: string,
   secret: string,
 ): Receipt {
-  const fields = signature.split(',').map((field) => field.trim());
-  const timestamps = fields.filter((field) => field.startsWith('t='));
   if (
     !raw.length ||
     raw.length > 65536 ||
     signature.length > 2048 ||
+    !/^whsec_[A-Za-z0-9]{16,}$/.test(secret)
+  )
+    throw Error('Invalid Stripe envelope');
+  const fields = signature.split(',').map((field) => field.trim());
+  const timestamps = fields.filter((field) => field.startsWith('t='));
+  if (
     timestamps.length !== 1 ||
     !/^t=[1-9]\d{9}$/.test(timestamps[0]) ||
     Math.abs(Math.floor(Date.now() / 1000) - Number(timestamps[0].slice(2))) >
-      toleranceSeconds ||
-    !fields.some((field) => /^v1=[a-f0-9]{64}$/.test(field))
+      toleranceSeconds
   )
-    throw Error('Invalid Stripe envelope');
+    throw Error('Invalid Stripe timestamp');
 
-  // Preserve every byte, including whitespace, through the SDK's UTF-8 input.
-  const text = new TextDecoder('utf-8', {
-    fatal: true,
-    ignoreBOM: true,
-  }).decode(raw);
+  // Stripe v1 signs timestamp + "." + the exact raw bytes. During rotation,
+  // several v1 signatures may be present. Only the configured key is trusted.
+  const expected = createHmac('sha256', secret)
+    .update(timestamps[0].slice(2) + '.')
+    .update(raw)
+    .digest('hex');
   if (
-    !Stripe.webhooks.signature?.verifyHeader(
-      text,
-      fields.join(','),
-      secret,
-      toleranceSeconds,
+    !fields.some(
+      (field) =>
+        /^v1=[a-f0-9]{64}$/.test(field) &&
+        constantEqual(field.slice(3), expected),
     )
   )
     throw Error('Invalid Stripe signature');

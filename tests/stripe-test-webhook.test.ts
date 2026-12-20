@@ -1,5 +1,4 @@
-import { createHash, randomBytes, randomUUID } from 'node:crypto';
-import Stripe from 'stripe';
+import { createHmac, createHash, randomBytes, randomUUID } from 'node:crypto';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import handler, { config } from '../netlify/functions/stripe-webhook.mts';
 
@@ -43,11 +42,11 @@ const event = {
 };
 const raw = JSON.stringify(event, null, 2) + '\n';
 function sign(payload = raw, offset = 0) {
-  return Stripe.webhooks.generateTestHeaderString({
-    secret,
-    payload,
-    timestamp: Math.floor(Date.now() / 1000) + offset,
-  });
+  const timestamp = Math.floor(Date.now() / 1000) + offset;
+  const mac = createHmac('sha256', secret)
+    .update(timestamp + '.' + payload)
+    .digest('hex');
+  return 't=' + timestamp + ',v1=' + mac;
 }
 function request(body = raw, signature = sign(body)) {
   return new Request('https://example.invalid/api/webhooks/stripe', {
