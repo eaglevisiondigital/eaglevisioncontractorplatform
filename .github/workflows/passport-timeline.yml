@@ -19,8 +19,7 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
-      # Install only the nine demonstrated missing fonts from signed Ubuntu
-      # archives, then independently require every pinned browser dependency.
+      # Validate the signed Ubuntu sources before installing browser packages.
       - name: Observe this runner's source and mirror shape without changing trust
         run: |
           set -euo pipefail
@@ -28,6 +27,16 @@ jobs:
           node scripts/cycle32-runner-mirror-probe.mjs > artifacts/cycle32/passport-runner-mirror.json
       - name: Install reviewed missing Chromium fonts from signed Ubuntu archives
         run: node scripts/cycle30-chromium-dependencies.mjs
+      - name: Install missing Chromium libraries from the same validated sources
+        run: >-
+          sudo -- apt-get
+          -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources
+          -o Dir::Etc::sourceparts=-
+          install -y --no-install-recommends --no-remove
+          dbus dbus-bin dbus-daemon dbus-session-bus-common
+          dbus-system-bus-common dbus-user-session
+          libasound2-data libasound2t64 libcups2t64 libdbus-1-3
+          libpango-1.0-0 libpangocairo-1.0-0 libpangoft2-1.0-0
       - name: Verify Chromium system dependencies without privileged changes
         run: npx playwright install-deps --dry-run chromium
       - run: npx playwright install chromium
