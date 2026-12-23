@@ -91,7 +91,10 @@ export async function verifyTenantSender(
       value: string;
     }>;
     transport: typeof fetch;
-    verifyDns: (domain: string) => Promise<{
+    verifyDns: (
+      domain: string,
+      records: unknown,
+    ) => Promise<{
       domain: string;
       spf: boolean;
       dkim: boolean;
@@ -123,10 +126,11 @@ export async function verifyTenantSender(
   if (
     data.id !== p.domainId ||
     data.name !== p.domain ||
-    data.status !== 'verified'
+    data.status !== 'verified' ||
+    data.capabilities?.sending !== 'enabled'
   )
     throw new Error('Provider domain unverified');
-  const dns = await deps.verifyDns(p.domain);
+  const dns = await deps.verifyDns(p.domain, data.records);
   if (
     dns.domain !== p.domain ||
     dns.spf !== true ||
