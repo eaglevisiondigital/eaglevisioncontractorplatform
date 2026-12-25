@@ -1,3 +1,7 @@
+import {
+  receiptHeaders,
+  type SenderReadback,
+} from '../communications/receipt-headers';
 import sender from '../../config/staging/contractor-resend.json';
 import { uuid, referencePattern } from '../providers/safety';
 import { minorDecimal } from './sandbox';
@@ -147,7 +151,12 @@ export async function testHistory(
 }
 
 // Draft only. No recipient or sending capability. A gateway status alone never issues a receipt.
-export function receiptDraft(b: Binding, invoice: Invoice, attempt: Attempt) {
+export function receiptDraft(
+  b: Binding,
+  invoice: Invoice,
+  attempt: Attempt,
+  profile: SenderReadback,
+) {
   const view = testInvoice(b, invoice);
   if (
     attempt.kind !== 'capture' ||
@@ -163,8 +172,7 @@ export function receiptDraft(b: Binding, invoice: Invoice, attempt: Attempt) {
   )
     throw Error('TEST capture required');
   return Object.freeze({
-    from: view.name + ' <' + sender.sender_email + '>',
-    reply_to: sender.reply_to,
+    ...receiptHeaders(b.organizationId, profile),
     subject: 'TEST payment receipt for ' + view.amount,
     text: [
       view.name,

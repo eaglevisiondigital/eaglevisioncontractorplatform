@@ -1,3 +1,4 @@
+import sender from '../config/staging/contractor-resend.json';
 import { randomUUID } from 'node:crypto';
 import { expect, it, vi } from 'vitest';
 import {
@@ -35,6 +36,12 @@ const sale = {
   transactionId: 'sale_1',
   status: 'succeeded' as const,
   settlementRecorded: false,
+};
+const profile = {
+  ...sender,
+  organization_id: organizationId,
+  status: 'unverified',
+  verification_reference: null,
 };
 function setup(status = 'pending', order = sale.orderId) {
   const transport = vi.fn<typeof fetch>(async (url) => {
@@ -78,12 +85,14 @@ it('uses the approved DBA and exact invoice amount for the TEST receipt draft', 
     name: 'Saul 2 Paul Builders and Gutters',
     amount: '$12.34',
   });
-  expect(receiptDraft(b, sale, sale)).toMatchObject({
+  expect(receiptDraft(b, sale, sale, profile)).toMatchObject({
     from: 'Saul 2 Paul Builders and Gutters <billing@saul2paulgutters.com>',
     reply_to: 'info@saul2paulgutters.com',
     text: expect.stringContaining('$12.34 USD'),
   });
-  expect(() => receiptDraft(b, sale, { ...sale, amountMinor: 12 })).toThrow();
+  expect(() =>
+    receiptDraft(b, sale, { ...sale, amountMinor: 12 }, profile),
+  ).toThrow();
 });
 it.each([
   'mode',
@@ -144,4 +153,19 @@ it('preserves a failed lookup without retry or silent omission', async () => {
     'LOOKUP_UNVERIFIED',
   );
   expect(transport).toHaveBeenCalledOnce();
+});
+
+it('rejects a foreign tenant, unbound sender, changed domain or injected reply address', () => {
+  for (const override of [
+    { organization_id: randomUUID() },
+    { organization_id: '' },
+    { domain: 'other.test' },
+    { reply_to: 'info@other.test' },
+    { reply_to: profile.reply_to + '\r\nBcc: x@example.test' },
+    { status: 'verified' },
+  ]) {
+    expect(() =>
+      receiptDraft(b, sale, sale, { ...profile, ...override }),
+    ).toThrow();
+  }
 });

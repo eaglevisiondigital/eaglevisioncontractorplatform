@@ -1,3 +1,4 @@
+import sender from '../../config/staging/contractor-resend.json';
 import { randomUUID } from 'node:crypto';
 import { voidSale } from './nmi-void';
 import { receiptDraft, testHistory, testInvoice } from './saul-test';
@@ -40,7 +41,13 @@ export async function probe() {
     currency: 'USD' as const,
     kind: 'capture' as const,
   };
-  const draft = receiptDraft(b, sale, sale);
+  const profile = {
+    ...sender,
+    organization_id: organizationId,
+    status: 'unverified',
+    verification_reference: null,
+  };
+  const draft = receiptDraft(b, sale, sale, profile);
   let posts = 0,
     claimed = false,
     recorded = 'none',

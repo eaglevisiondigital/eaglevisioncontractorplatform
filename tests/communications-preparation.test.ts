@@ -42,6 +42,7 @@ function setup() {
         id: profile.domainId,
         name: profile.domain,
         status: 'verified',
+        capabilities: { sending: 'enabled' },
       }),
     ),
     verifyDns: vi.fn(async () => ({
@@ -81,6 +82,8 @@ it('prepares tenant-branded escaped HTML and text but cannot send an email', asy
 });
 it.each([
   'unverified',
+  'sending-disabled',
+  'sending-unknown',
   'domain-mismatch',
   'id-mismatch',
   'no-spf',
@@ -91,12 +94,16 @@ it.each([
   'foreign-account',
 ])('denies sender %s', async (mode) => {
   const s = setup();
-  if (mode === 'unverified')
+  if (mode === 'unverified' || mode.startsWith('sending-'))
     s.deps.transport.mockResolvedValue(
       Response.json({
         id: s.profile.domainId,
         name: s.profile.domain,
-        status: 'pending',
+        status: mode === 'unverified' ? 'pending' : 'verified',
+        capabilities:
+          mode === 'sending-unknown'
+            ? undefined
+            : { sending: mode === 'sending-disabled' ? 'disabled' : 'enabled' },
       }),
     );
   if (mode === 'domain-mismatch')
@@ -107,6 +114,7 @@ it.each([
         id: crypto.randomUUID(),
         name: s.profile.domain,
         status: 'verified',
+        capabilities: { sending: 'enabled' },
       }),
     );
   if (mode === 'foreign-credential')
