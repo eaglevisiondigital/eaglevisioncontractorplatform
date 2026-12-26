@@ -169,3 +169,35 @@ it('rejects a foreign tenant, unbound sender, changed domain or injected reply a
     ).toThrow();
   }
 });
+
+import { readTestCheckout } from '../server/payments/staging/checkout';
+it('reads the TEST amount only under the scoped checkout switch', async () => {
+  const id = randomUUID();
+  const row = {
+    gate: 'eligible',
+    checkout_enabled: true,
+    total_minor: '1234',
+    currency: 'USD',
+  };
+  const query = vi.fn().mockResolvedValue({ rows: [row] });
+  expect(await readTestCheckout({ query }, b, id)).toMatchObject({
+    amount: '$12.34',
+    invoiceId: id,
+  });
+  expect(query.mock.calls[0][1]).toEqual([
+    organizationId,
+    merchantConfigId,
+    id,
+  ]);
+  for (const rows of [
+    [],
+    [row, row],
+    [{ ...row, gate: 'sandbox_unapproved' }],
+    [{ ...row, checkout_enabled: false }],
+    [{ ...row, total_minor: '0' }],
+    [{ ...row, currency: 'EUR' }],
+  ]) {
+    query.mockResolvedValue({ rows });
+    await expect(readTestCheckout({ query }, b, id)).rejects.toThrow();
+  }
+});
