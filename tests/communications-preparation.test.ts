@@ -1,3 +1,4 @@
+import { brandingFixture } from './branding-fixture';
 import { createHmac } from 'node:crypto';
 import { expect, it, vi } from 'vitest';
 import {
@@ -53,7 +54,10 @@ function setup() {
       checkedAt: Date.now(),
     })),
   };
-  const repository = { load: vi.fn(async () => context) };
+  const repository = {
+    branding: brandingFixture(organizationId).client,
+    load: vi.fn(async () => context),
+  };
   const input = {
     organizationId,
     customerId: context.customerId,

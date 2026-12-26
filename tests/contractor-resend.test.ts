@@ -1,3 +1,4 @@
+import { brandingFixture } from './branding-fixture';
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -123,6 +124,7 @@ it('uses the approved stored Reply-To through invoice preparation with delivery 
     },
     receipt,
     {
+      branding: brandingFixture(organizationId).client,
       load: async () => ({
         organizationId,
         customerId,
@@ -271,6 +273,7 @@ it('renders exact Resend invoice fields with no recipient or send operation', as
   };
   const prepare = () =>
     prepareContractorInvoice(workspace, binding, input, receipt, {
+      branding: brandingFixture(input.organizationId).client,
       load: async () => context,
     });
   const invoice = await prepare();
@@ -285,4 +288,59 @@ it('renders exact Resend invoice fields with no recipient or send operation', as
   context.profile = { ...profile, replyTo: 'other@example.test' };
   await expect(prepare()).rejects.toThrow('Sender changed');
   expect(deps.transport).toHaveBeenCalledOnce();
+});
+
+it('passes the current inline logo through invoice and estimate preparation', async () => {
+  const { workspace, binding, verify } = setup();
+  const { profile, receipt } = await verify();
+  const { organizationId } = binding,
+    customerId = crypto.randomUUID();
+  const { default: sharp } = await import('sharp');
+  const png = await sharp({
+    create: { width: 24, height: 18, channels: 3, background: 'blue' },
+  })
+    .png()
+    .toBuffer();
+  const branding = brandingFixture(
+    organizationId,
+    new Blob([new Uint8Array(png)], { type: 'image/png' }),
+  );
+  const repository = {
+    branding: branding.client,
+    load: async () => ({
+      organizationId,
+      customerId,
+      customerEmail: 'fixture@example.test',
+      contactVerified: true,
+      consent: true,
+      suppressed: false,
+      profile,
+    }),
+  };
+  const input = {
+    organizationId,
+    customerId,
+    documentId: crypto.randomUUID(),
+    purpose: 'invoice_ready' as const,
+    reference: 'TEST-27',
+  };
+  const invoice = await prepareContractorInvoice(
+    workspace,
+    binding,
+    input,
+    receipt,
+    repository,
+  );
+  const estimate = await prepareTenantNotification(
+    { ...input, purpose: 'estimate_ready' },
+    receipt,
+    repository,
+  );
+  for (const draft of [invoice, estimate]) {
+    expect(draft.attachments).toHaveLength(1);
+    expect(draft.html).toContain('cid:' + draft.attachments[0].contentId);
+    expect(draft.html.indexOf('<img')).toBeLessThan(draft.html.indexOf('<h1>'));
+    expect(draft.providerRequest).toBeNull();
+  }
+  expect(branding.download).toHaveBeenCalledTimes(2);
 });

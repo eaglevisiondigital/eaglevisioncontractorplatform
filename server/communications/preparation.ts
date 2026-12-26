@@ -1,3 +1,4 @@
+import { tenantEmailLogo, type BrandingClient } from './tenant-logo';
 import {
   providerJson,
   boundedBytes,
@@ -187,6 +188,7 @@ export interface CommunicationContext {
   profile: TenantSenderProfile;
 }
 export interface CommunicationRepository {
+  branding: BrandingClient;
   load(
     organizationId: string,
     customerId: string,
@@ -242,6 +244,10 @@ export async function prepareTenantNotification(
     proof.profileDigest !== profileDigest(p)
   )
     throw new Error('Notification scope/consent/sender denied');
+  const logo =
+    i.purpose === 'agreement_ready'
+      ? null
+      : await tenantEmailLogo(repository.branding, i.organizationId);
   const label = {
     estimate_ready: 'Estimate',
     agreement_ready: 'Agreement',
@@ -254,8 +260,10 @@ export async function prepareTenantNotification(
     p.companyName,
     p.primaryColor,
     `<p>${escape(label)} ${escape(i.reference)} is prepared for review.</p><p>Internal preparation only. No message has been sent.</p>`,
+    logo,
   );
   return Object.freeze({
+    attachments: logo ? [logo.attachment] : [],
     organizationId: i.organizationId,
     customerId: i.customerId,
     documentId: i.documentId,
