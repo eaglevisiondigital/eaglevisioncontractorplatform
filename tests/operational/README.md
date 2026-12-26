@@ -84,3 +84,24 @@ The harness checks consistency of supplied observations. The independent reviewe
 remains responsible for authenticating the underlying artifacts, identities and
 approvals. Neither an offline PASS nor a digest grants operational acceptance,
 deployment or production authorization.
+
+## Check the evidence files for a TEST run
+
+Keep the review directory outside Git. Use the internal-review schema above for
+`review.json`. The independent reviewer supplies the SHA-256 of that exact file
+through a separate trusted channel. Save each sanitized artifact unchanged as
+`A01.evidence` through `A12.evidence` beside the review. Use a different artifact
+per case. Omit missing records. Never include credentials or payment data.
+
+```sh
+node tests/operational/bundle.mjs "$REVIEW_DIRECTORY" "$REVIEW_SHA256"
+node --test tests/operational/*.test.mjs
+```
+
+The runner checks the pinned review, hashes each artifact, then evaluates the
+existing twelve observation contracts and their prerequisites. It prints one
+JSON report. Missing files block the case and its dependents. Changed bytes,
+duplicate artifacts and links fail validation. Exit codes match the offline
+runner. This is read-only tooling. It does not create traffic, grant approval
+or update the historical register. A human reviewer must still authenticate
+the observations and their origin before awarding hosted credit.
