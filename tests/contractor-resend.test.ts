@@ -6,6 +6,7 @@ import { expect, it, vi } from 'vitest';
 import sender from '../config/staging/contractor-resend.json';
 import {
   saveContractorSender,
+  prepareContractorInvoice,
   verifyContractorSender,
 } from '../server/communications/contractor-resend';
 import { prepareTenantNotification } from '../server/communications/preparation';
@@ -248,3 +249,40 @@ it.each(['alias', 'additional selector', 'foreign owner', 'missing SPF'])(
     expect(() => resendRecords(domain, records, dmarc)).toThrow();
   },
 );
+
+it('renders exact Resend invoice fields with no recipient or send operation', async () => {
+  const { workspace, binding, verify, deps } = setup();
+  const { profile, receipt } = await verify();
+  const input = {
+    organizationId: binding.organizationId,
+    customerId: crypto.randomUUID(),
+    documentId: crypto.randomUUID(),
+    purpose: 'invoice_ready' as const,
+    reference: 'TEST-26',
+  };
+  const context = {
+    organizationId: input.organizationId,
+    customerId: input.customerId,
+    customerEmail: 'fixture@example.test',
+    contactVerified: true,
+    consent: true,
+    suppressed: false,
+    profile,
+  };
+  const prepare = () =>
+    prepareContractorInvoice(workspace, binding, input, receipt, {
+      load: async () => context,
+    });
+  const invoice = await prepare();
+  expect(invoice.headers).toEqual({
+    from: 'Saul 2 Paul Builders and Gutters <billing@saul2paulgutters.com>',
+    reply_to: 'info@saul2paulgutters.com',
+  });
+  expect(invoice.delivery).toBe('disabled');
+  expect(invoice.providerRequest).toBeNull();
+  expect(invoice).not.toHaveProperty('to');
+  expect(invoice.subject).toContain('Invoice TEST-26');
+  context.profile = { ...profile, replyTo: 'other@example.test' };
+  await expect(prepare()).rejects.toThrow('Sender changed');
+  expect(deps.transport).toHaveBeenCalledOnce();
+});

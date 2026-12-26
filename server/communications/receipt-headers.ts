@@ -44,3 +44,24 @@ export function receiptHeaders(org: string, profile: SenderReadback) {
     throw Error('Tenant TEST profile required');
   return headers(profile);
 }
+
+// Invoice preparation carries bare addresses. Resend's HTTP interface takes
+// a display mailbox and reply_to. Construct both from one checked identity.
+export function invoiceSenderFields(
+  row: typeof sender,
+  prepared: {
+    from: string;
+    replyTo: string;
+    delivery: 'disabled';
+    providerRequest: null;
+  },
+) {
+  if (
+    prepared.from !== row.sender_email ||
+    prepared.replyTo !== row.reply_to ||
+    prepared.delivery !== 'disabled' ||
+    prepared.providerRequest !== null
+  )
+    throw Error('Invoice sender readback mismatch');
+  return headers(row);
+}

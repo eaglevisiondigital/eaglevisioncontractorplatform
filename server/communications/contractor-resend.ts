@@ -1,3 +1,5 @@
+import { prepareTenantNotification } from './preparation';
+import { invoiceSenderFields } from './receipt-headers';
 import { isDeepStrictEqual } from 'node:util';
 import sender from '../../config/staging/contractor-resend.json';
 import { uuid } from '../providers/safety';
@@ -107,4 +109,46 @@ export async function verifyContractorSender(
     },
   });
   return { profile, receipt };
+}
+
+// The approved staff profile must still match the verified sender receipt when
+// the invoice is prepared. There is no delivery transport or recipient override.
+export async function prepareContractorInvoice(
+  workspace: StaffWorkspace,
+  binding: Binding,
+  input: Parameters<typeof prepareTenantNotification>[0],
+  receipt: Parameters<typeof prepareTenantNotification>[1],
+  repository: Parameters<typeof prepareTenantNotification>[2],
+) {
+  const profile = contractorSenderProfile(workspace, binding);
+  if (
+    input.purpose !== 'invoice_ready' ||
+    input.organizationId !== profile.organizationId
+  )
+    throw Error('Expected tenant invoice');
+  const message = await prepareTenantNotification(input, receipt, {
+    async load(org, customer) {
+      const context = await repository.load(org, customer);
+      if (!isDeepStrictEqual(context.profile, profile))
+        throw Error('Sender changed since staff readback');
+      return context;
+    },
+  });
+  const fields = invoiceSenderFields(
+    {
+      sender_name: profile.companyName,
+      sender_email: profile.fromEmail,
+      reply_to: profile.replyTo,
+      domain: profile.domain,
+    },
+    message,
+  );
+  return Object.freeze({
+    headers: fields,
+    subject: message.subject,
+    html: message.html,
+    text: message.text,
+    delivery: message.delivery,
+    providerRequest: message.providerRequest,
+  });
 }
