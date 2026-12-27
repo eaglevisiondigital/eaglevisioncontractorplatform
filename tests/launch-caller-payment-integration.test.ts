@@ -2,6 +2,7 @@ import { expect, it } from 'vitest';
 import { readFileSync as actualReadFileSync, lstatSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { verifiedFoundationBaseline } from '../scripts/verified-foundation-baseline.mjs';
 // Retained406 fixture only; current payment frame is checked before historical reads.
 const fixtureUrl = new URL(
   '../proposals/payment-launch-integration/legacy-invoice-fixture.mjs',
@@ -29,9 +30,10 @@ const invoice = '461a9017b526dae9bc3a88577fd5ad5b1c71963e';
 const payments = '912639a07146b6f7f55d2c983f78334f3dfd63aa';
 const base = 'af36a27e34b77bfef3700d7cd87fdb39c4dc50d5';
 const ci = '5108f01369fc9d81e7cba3e8cb9100070e654aa6';
+const launchTrigger = 'tests/launch-foundation-trigger.test.ts';
 const ciPaths = [
   '.github/workflows/cycle33-foundation-runtime.yml',
-  'tests/launch-foundation-trigger.test.ts',
+  launchTrigger,
 ];
 const authors = {
   '8f498f2c657608c64d40a3527be13b47a189b7b7':
@@ -104,6 +106,29 @@ const git = (...args: string[]) =>
 function evidence() {
   return JSON.parse(readFileSync(`${directory}/evidence.json`, 'utf8'));
 }
+// Retain the original trigger evidence. Only its two Foundation reads changed.
+function reviewedTrigger(original: Buffer) {
+  const before = "readFileSync('.github/workflows/ci.yml', 'utf8')";
+  const text = original.toString('utf8');
+  expect(text.split(before)).toHaveLength(3);
+  const reviewed = git(
+    'show',
+    '574da4d292c48ce5520291ec7a9db5c540e252b0:' + launchTrigger,
+  );
+  expect(reviewed).toEqual(
+    Buffer.from(
+      "import { verifiedFoundationBaseline } from '../scripts/verified-foundation-baseline.mjs';\n" +
+        text.replaceAll(
+          before,
+          "verifiedFoundationBaseline().toString('utf8')",
+        ),
+    ),
+  );
+  expect(verifiedFoundationBaseline()).toEqual(
+    git('show', `${ci}:.github/workflows/ci.yml`),
+  );
+  return reviewed;
+}
 // This is a source-composition check, never an admission switch or business port.
 function verify(record = evidence(), read = historicalCompositionRead) {
   verifyCurrentNmi();
@@ -140,7 +165,9 @@ function verify(record = evidence(), read = historicalCompositionRead) {
     expect(source.authorCommit).toBe(ci);
     const bytes = git('show', `${ci}:${source.path}`);
     expect(source.sha256).toBe(hash(bytes));
-    expect(read(source.path)).toEqual(bytes);
+    expect(read(source.path)).toEqual(
+      source.path === launchTrigger ? reviewedTrigger(bytes) : bytes,
+    );
   }
   expect(record.immutableRecords).toEqual(immutable);
   for (const p of immutable)

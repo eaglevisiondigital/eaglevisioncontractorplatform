@@ -1,9 +1,9 @@
 import { relative } from 'node:path';
-import { afterEach, beforeEach, expect, vi } from 'vitest';
+import { afterAll, beforeAll, expect } from 'vitest';
 
-// These scenarios review consent or cost records as of December 8 or 28,
+// These scenarios review consent or cost records as of December 8, 28 or 29,
 // 2026. Start on the journey's first day so a new record never postdates its
-// review. Let the clock advance to keep later withdrawals distinct.
+// review. Preserve elapsed time even when no timer fires between two records.
 const scenarios = new Set([
   'tests/program-growth-workflow.test.ts',
   'tests/workflows/cycle6-independent-review.test.ts',
@@ -56,15 +56,27 @@ if (
   file &&
   scenarios.has(relative(process.cwd(), file).replaceAll('\\', '/'))
 ) {
-  beforeEach(() => {
-    vi.useFakeTimers({
-      toFake: ['Date'],
-      now: new Date('2026-12-07T12:00:00Z'),
-      shouldAdvanceTime: true,
-      advanceTimeDelta: 1,
+  const SystemDate = Date;
+  // Cycle 22 creates records in nested beforeAll hooks and reads them over
+  // multiple tests. Keep a single clock across those tests, including their
+  // own vi.unstubAllGlobals() calls, so a later review cannot predate setup.
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'Date')!;
+  beforeAll(() => {
+    const offset = SystemDate.now() - SystemDate.parse('2026-12-07T12:00:00Z');
+    const now = () => SystemDate.now() - offset;
+    class JourneyDate extends SystemDate {
+      static override now = now;
+      constructor(...args: ConstructorParameters<DateConstructor> | []) {
+        if (args.length) super(...args);
+        else super(now());
+      }
+    }
+    Object.defineProperty(globalThis, 'Date', {
+      ...original,
+      value: JourneyDate,
     });
   });
-  afterEach(() => {
-    vi.useRealTimers();
+  afterAll(() => {
+    Object.defineProperty(globalThis, 'Date', original);
   });
 }
