@@ -7,7 +7,7 @@ const testIngress = Buffer.from(
   '\n# External TEST callbacks authenticate with NMI Webhook-Signature in the handler.\n' +
     '[functions.nmi-test-ingress]\nverify_jwt = false\n',
 );
-export function verifyProtectedSources(load) {
+export function verifiedProtectedInventory(load) {
   const manifest = load('docs/program/CYCLE4_PROTECTED_SOURCE.json');
   if (
     hash(manifest) !==
@@ -15,8 +15,9 @@ export function verifyProtectedSources(load) {
   )
     throw Error('Cycle 4 protected manifest changed');
   const { files } = JSON.parse(manifest);
-  for (const file of files) {
-    let bytes = load(file.path);
+  return files.map((file) => {
+    const current = load(file.path);
+    let bytes = current;
     if (file.path === 'supabase/config.toml') {
       if (!bytes.subarray(-testIngress.length).equals(testIngress))
         throw Error(`Protected source changed: ${file.path}`);
@@ -24,6 +25,10 @@ export function verifyProtectedSources(load) {
     }
     if (hash(bytes) !== file.sha256)
       throw Error(`Protected source changed: ${file.path}`);
-  }
-  return files.length;
+    return { path: file.path, sha256: hash(current) };
+  });
+}
+
+export function verifyProtectedSources(load) {
+  return verifiedProtectedInventory(load).length;
 }

@@ -1,10 +1,15 @@
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 
 const {
   verifyProtectedSources,
+  verifiedProtectedInventory,
 }: {
   verifyProtectedSources: (read: (path: string) => Buffer) => number;
+  verifiedProtectedInventory: (
+    read: (path: string) => Buffer,
+  ) => { path: string; sha256: string }[];
 } = await import(
   new URL('../../scripts/verify-cycle6-protected-sources.mjs', import.meta.url)
     .href
@@ -41,4 +46,13 @@ it('rejects unrelated protected changes and a rewritten manifest', () => {
   expect(
     withChange('docs/program/CYCLE4_PROTECTED_SOURCE.json', '{"files":[]}'),
   ).toThrow('Cycle 4 protected manifest changed');
+});
+
+it('records current source digests in the browser evidence after verifying the baseline', () => {
+  const inventory = verifiedProtectedInventory(readFileSync);
+  expect(inventory).toHaveLength(128);
+  for (const { path, sha256 } of inventory)
+    expect(createHash('sha256').update(readFileSync(path)).digest('hex')).toBe(
+      sha256,
+    );
 });
