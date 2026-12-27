@@ -7,7 +7,8 @@ permissions:
   contents: read
 jobs:
   synthetic-crypto48:
-    runs-on: ubuntu-latest
+    # Keep the locked Python 3.14.2 binary on its supported runner image.
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
