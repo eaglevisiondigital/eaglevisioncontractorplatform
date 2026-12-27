@@ -244,3 +244,56 @@ it('refuses a foreign site summary and rejects aborted reads and invalid targets
   await expect(f.resolve()).rejects.toThrow();
   expect(f.requests).toEqual([]);
 });
+
+it('binds an unpublished agent preview to its run, tree and immutable deployed files', async () => {
+  const { createHash } = await import('node:crypto');
+  const hash = (s: string) => createHash('sha256').update(s).digest('hex');
+  const f = fixture();
+  const agent = { runId: 'f'.repeat(24), tree: '1'.repeat(40) };
+  const request = { ...target, context: 'deploy-preview', agent } as const;
+  const row = {
+    ...deploy,
+    context: request.context,
+    branch: 'agent-ffffffffff',
+    commit_ref: null,
+    agent_runner_id: agent.runId,
+    deploy_source: 'agent_runner',
+  };
+  f.responses.set(list, [row]);
+  f.responses.set(branchUrl, row);
+  const files = 'https://api.netlify.com/api/v1/deploys/' + row.id + '/files/';
+  const source = {
+    source: 'verified-archive',
+    site_id: row.site_id,
+    deploy_id: row.id,
+    context: row.context,
+    branch: target.branch,
+    commit: target.commit,
+    tree: agent.tree,
+    index_sha256: hash('entry'),
+    synthetic_proof_sha256: hash('proof'),
+  };
+  const marker = files + 'test-email/source.json?raw=true';
+  const entry = files + 'index.html?raw=true';
+  f.responses.set(entry, 'entry');
+  f.responses.set(files + 'test-email/proof.json?raw=true', 'proof');
+  const resolve = async () =>
+    (await resolveStagingPointers(request, f.read, f.controller.signal)).branch;
+  expect((await resolve()).status).toBe('UNPROVEN');
+  for (const key of Object.keys(source)) {
+    f.responses.set(marker, JSON.stringify({ ...source, [key]: 'foreign' }));
+    expect(await resolve()).toEqual({ status: 'UNPROVEN', reason: 'SOURCE' });
+  }
+  f.responses.set(marker, JSON.stringify(source));
+  expect(await resolve()).toMatchObject({
+    status: 'MATCH',
+    id: row.id,
+    commit: target.commit,
+    evidence: 'DEPLOY_FILES',
+  });
+  f.responses.set(entry, 'another build');
+  expect((await resolve()).status).toBe('UNPROVEN');
+  f.responses.set(entry, 'entry');
+  f.responses.set(branchUrl, { ...row, agent_runner_id: '2'.repeat(24) });
+  expect((await resolve()).status).toBe('UNPROVEN');
+});

@@ -1,4 +1,5 @@
 /** Read-only observations. A ready branch and a site's published deploy are different pointers. */
+import { createHash } from 'node:crypto';
 import {
   collectReadOnlyNetlifyInventory,
   type InventoryRead,
@@ -9,6 +10,7 @@ export interface StagingTarget {
   branch: string;
   context: 'branch-deploy' | 'deploy-preview';
   commit: string;
+  agent?: { runId: string; tree: string };
 }
 
 interface DeployPointer {
@@ -19,11 +21,18 @@ interface DeployPointer {
 type BranchPointer =
   | {
       status: 'UNPROVEN';
-      reason: 'INVENTORY' | 'NO_BRANCH' | 'AMBIGUOUS' | 'DETAIL_404' | 'DETAIL';
+      reason:
+        | 'SOURCE'
+        | 'INVENTORY'
+        | 'NO_BRANCH'
+        | 'AMBIGUOUS'
+        | 'DETAIL_404'
+        | 'DETAIL';
     }
   | (DeployPointer & {
       status: 'MATCH' | 'DIFFERENT_COMMIT' | 'MISSING_COMMIT' | 'NOT_READY';
       commit: string | null;
+      evidence?: 'DEPLOY_FILES';
     });
 
 type PublishedPointer =
@@ -39,6 +48,43 @@ const state = (value: unknown): value is string =>
 const publishedAt = (value: unknown) =>
   typeof value === 'string' && Number.isFinite(Date.parse(value));
 
+// Agent previews use a provider alias and can have a null commit_ref. Require
+// the named run and verify the source record and artifacts on the same deploy.
+async function matchesPreviewFiles(
+  target: StagingTarget,
+  id: string,
+  read: InventoryRead,
+  signal: AbortSignal,
+) {
+  const file = async (path: string) => {
+    const url = `https://api.netlify.com/api/v1/deploys/${id}/files/${path}?raw=true`;
+    const result = await read(url, signal);
+    if (result.status !== 200 || typeof result.body !== 'string')
+      throw Error('Missing preview file');
+    return result.body;
+  };
+  const source: unknown = JSON.parse(await file('test-email/source.json'));
+  if (
+    !record(source) ||
+    source.source !== 'verified-archive' ||
+    source.site_id !== target.siteId ||
+    source.deploy_id !== id ||
+    source.context !== target.context ||
+    source.branch !== target.branch ||
+    source.commit !== target.commit ||
+    source.tree !== target.agent?.tree
+  )
+    return false;
+  const digest = async (path: string) =>
+    createHash('sha256')
+      .update(await file(path))
+      .digest('hex');
+  return (
+    source.index_sha256 === (await digest('index.html')) &&
+    source.synthetic_proof_sha256 === (await digest('test-email/proof.json'))
+  );
+}
+
 async function branchPointer(
   target: StagingTarget,
   siteUrl: string,
@@ -47,6 +93,9 @@ async function branchPointer(
 ): Promise<BranchPointer> {
   // The frozen inventory deliberately discards Git metadata. Keep only the
   // matching IDs and revisions, then use the collector's validated records.
+  const alias = target.agent
+    ? 'agent-' + target.agent.runId.slice(0, 10)
+    : target.branch;
   const revisions = new Map<string, unknown>();
   const inventory = await collectReadOnlyNetlifyInventory(
     target.siteId,
@@ -58,11 +107,7 @@ async function branchPointer(
         page.body.length <= 100
       ) {
         for (const row of page.body) {
-          if (
-            record(row) &&
-            typeof row.id === 'string' &&
-            row.branch === target.branch
-          )
+          if (record(row) && typeof row.id === 'string' && row.branch === alias)
             revisions.set(row.id, row.commit_ref);
         }
       }
@@ -93,7 +138,7 @@ async function branchPointer(
     body.site_id !== target.siteId ||
     body.id !== latest.id ||
     body.context !== target.context ||
-    body.branch !== target.branch ||
+    body.branch !== alias ||
     body.created_at !== latest.created_at ||
     body.state !== latest.state ||
     (listed !== undefined && body.commit_ref !== listed) ||
@@ -103,6 +148,29 @@ async function branchPointer(
 
   const commit = body.commit_ref ?? null;
   const pointer = { id: latest.id, state: latest.state, commit };
+  if (target.agent) {
+    if (
+      body.agent_runner_id !== target.agent.runId ||
+      body.deploy_source !== 'agent_runner' ||
+      body.published_at !== null ||
+      (commit && commit !== target.commit)
+    )
+      return { status: 'UNPROVEN', reason: 'DETAIL' };
+    if (latest.state !== 'ready' || latest.draft || body.draft === true)
+      return { ...pointer, status: 'NOT_READY' };
+    if (
+      !(await matchesPreviewFiles(target, latest.id, read, signal).catch(
+        () => false,
+      ))
+    )
+      return { status: 'UNPROVEN', reason: 'SOURCE' };
+    return {
+      ...pointer,
+      commit: target.commit,
+      status: 'MATCH',
+      evidence: 'DEPLOY_FILES',
+    };
+  }
   if (!commit) return { ...pointer, status: 'MISSING_COMMIT' };
   if (latest.state !== 'ready' || latest.draft || body.draft === true)
     return { ...pointer, status: 'NOT_READY' };
@@ -158,7 +226,7 @@ async function publishedPointer(
 }
 
 export async function resolveStagingPointers(
-  { siteId, branch, context, commit }: StagingTarget,
+  { siteId, branch, context, commit, agent }: StagingTarget,
   read: InventoryRead,
   signal: AbortSignal,
 ) {
@@ -169,11 +237,23 @@ export async function resolveStagingPointers(
     !/^(?:staging|codex(?:\/[a-zA-Z0-9_-][a-zA-Z0-9._-]*)+)$/.test(branch) ||
     branch.includes('..') ||
     (context !== 'branch-deploy' && context !== 'deploy-preview') ||
-    !sha(commit)
+    !sha(commit) ||
+    (agent !== undefined &&
+      (context !== 'deploy-preview' ||
+        !agent ||
+        typeof agent.runId !== 'string' ||
+        !/^[a-f0-9]{24}$/.test(agent.runId) ||
+        !sha(agent.tree)))
   )
     throw Error('NETLIFY_STAGING_TARGET_INVALID');
   const siteUrl = `https://api.netlify.com/api/v1/sites/${siteId}`;
-  const target = { siteId, branch, context, commit };
+  const target = {
+    siteId,
+    branch,
+    context,
+    commit,
+    ...(agent && { agent: { runId: agent.runId, tree: agent.tree } }),
+  };
   const get: InventoryRead = async (url, signal) => {
     signal.throwIfAborted();
     return read(url, signal);
