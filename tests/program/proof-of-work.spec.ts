@@ -29,8 +29,15 @@ for (const company of sampleCompanies) {
     await load.click();
     const choices = page.getByRole('checkbox', { name: /^Select evidence / });
     await expect(choices.first()).toBeVisible();
-    await choices.first().check();
+    // A newly issued job can precede the dated inspection on the timeline.
+    const inspection = page.getByRole('checkbox', {
+      name: /^Select evidence \d+: After-stage property documentation$/,
+    });
+    await inspection.check();
     await page.locator('input[data-source-kind="issued-job-scope"]').check();
+    await expect(
+      page.getByRole('checkbox', { name: /^Select evidence /, checked: true }),
+    ).toHaveCount(2);
     const confirm = page.getByRole('checkbox', {
       name: 'I confirm the selected source evidence for this local documentation pack.',
       exact: true,
@@ -136,7 +143,7 @@ for (const company of sampleCompanies) {
     await expect(packet).toHaveCount(0);
     await expect(choices).toHaveCount(0);
     await load.click();
-    await choices.first().check();
+    await inspection.check();
     await confirm.check();
     await page
       .getByRole('button', { name: 'Pause next source read', exact: true })

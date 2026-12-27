@@ -43,6 +43,16 @@ export const rows = [
     'df616e9e4f192393e7fe30faed5a4b4394c12ddcb2ac4b0e94d65f9a00399cc2',
   ],
 ];
+// The original five-file promotion remains byte-exact in the detached replay.
+// Live Foundation uses its own complete set. Mixed versions remain invalid.
+const foundation = {
+  'tests/cycle17-integration.test.ts':
+    'e9ef62d4edf8cee5126eb41f49b18406773590f0b2726b1b7b4fe3e8ad28a69d',
+  'scripts/v1-c17-inventory-source.mjs':
+    '69c808b02213d522f1ac91b23d7fee4d574b40f4c482d0bfffdd2f669c356d00',
+  'tests/v1-c17-field-closeout-source.test.mjs':
+    '58495de2bd7ca414a70b77713a4e5e4e9a5e4f439ffbaf7cfa5ec41c09d7b781',
+};
 export const sha = (b) => createHash('sha256').update(b).digest('hex');
 const git = (...a) => execFileSync('git', ['--no-replace-objects', ...a]);
 const childEnv = () => ({
@@ -72,6 +82,12 @@ export function verifyContext(
     );
     return sha(read(file));
   });
+  if (
+    rows.every(
+      ([path, , after], i) => (foundation[path] ?? after) === observed[i],
+    )
+  )
+    return 'foundation';
   const legacy = rows.every((row, i) => row[1] === observed[i]);
   const proposed = rows.every((row, i) => row[2] === observed[i]);
   assert(
@@ -185,7 +201,7 @@ export async function retainedFixture(kind) {
       : p;
   const read = (p, ...args) => {
     fresh();
-    const original = mode === 'integrated' ? originals.get(key(p)) : undefined;
+    const original = mode !== 'legacy' ? originals.get(key(p)) : undefined;
     if (!original) return readFileSync(p, ...args);
     const encoding = typeof args[0] === 'string' ? args[0] : args[0]?.encoding;
     return encoding ? original.toString(encoding) : Buffer.from(original);
@@ -197,7 +213,7 @@ export async function retainedFixture(kind) {
   const exists = (p) => {
     fresh();
     if (
-      mode === 'integrated' &&
+      mode !== 'legacy' &&
       key(p) === 'tests/v1-c17-field-closeout-source.test.mjs'
     )
       return false;

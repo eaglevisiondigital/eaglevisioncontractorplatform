@@ -2,6 +2,7 @@ import { readFileSync, lstatSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { resolve, sep } from 'node:path';
 import { validateDesignContract } from './feature-evidence.mjs';
+import { verifyProtectedSources } from './verify-cycle6-protected-sources.mjs';
 const root = process.cwd();
 const read = (path) => {
   if (
@@ -29,12 +30,7 @@ const read = (path) => {
   return readFileSync(current);
 };
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
-const protectedSource = JSON.parse(
-  read('docs/program/CYCLE4_PROTECTED_SOURCE.json'),
-);
-for (const file of protectedSource.files)
-  if (hash(read(file.path)) !== file.sha256)
-    throw Error(`Protected source changed: ${file.path}`);
+const protectedCount = verifyProtectedSources(read);
 const design = validateDesignContract(
   root,
   JSON.parse(read('docs/program/DESIGN_SYSTEM_CONTRACT.json')),
@@ -58,5 +54,5 @@ for (const pkg of delivery.packages) {
   }
 }
 console.log(
-  `Cycle6: ${delivery.packages.length} exact draft packages / ${count} disjoint reviewed files; ${protectedSource.files.length} protected hashes; ${design.lockedFiles} locks / ${design.sourceBindings} bindings PASS. Local evidence only; release NOT AUTHORIZED.`,
+  `Cycle6: ${delivery.packages.length} exact draft packages / ${count} disjoint reviewed files; ${protectedCount} protected hashes plus exact TEST config addition; ${design.lockedFiles} locks / ${design.sourceBindings} bindings PASS. Local evidence only; release NOT AUTHORIZED.`,
 );

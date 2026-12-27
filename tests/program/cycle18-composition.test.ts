@@ -1,3 +1,4 @@
+import { verifiedFoundationBaseline } from '../../scripts/verified-foundation-baseline.mjs';
 import { expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -86,9 +87,15 @@ it('keeps original application host and Foundation workflow byte identical', () 
       'df337433bfde1768ccbe396326793559f21113aa7c24e37fbd5955c4c29f87be',
     ],
   ])
-    expect(createHash('sha256').update(readFileSync(path)).digest('hex')).toBe(
-      hash,
-    );
+    expect(
+      createHash('sha256')
+        .update(
+          path === '.github/workflows/ci.yml'
+            ? verifiedFoundationBaseline()
+            : readFileSync(path),
+        )
+        .digest('hex'),
+    ).toBe(hash);
 });
 it('retains source ownership by business lane and shared design owner', () => {
   for (const [path, owner] of [

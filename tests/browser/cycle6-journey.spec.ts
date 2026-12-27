@@ -1023,6 +1023,8 @@ for (const company of sampleCompanies)
 
 for (const company of sampleCompanies)
   test(`existing-engine journey / ${company.slug}`, async ({ page }, info) => {
+    // Record sample consent before the journey's Dec 8 maintenance review.
+    await page.clock.install({ time: new Date('2026-12-07T12:00:00Z') });
     const external: string[] = [];
     page.on('request', (r) => {
       if (

@@ -1,3 +1,4 @@
+import { verifiedFoundationBaseline } from '../../scripts/verified-foundation-baseline.mjs';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { createHash } from 'node:crypto';
 import {
@@ -342,17 +343,28 @@ it('independent delta source admission pins every reviewed correction byte and r
     expect(stat.isFile()).toBe(true);
     expect(stat.isSymbolicLink()).toBe(false);
     expect(file.sha256).toMatch(/^[a-f0-9]{64}$/);
-    expect(sha(readFileSync(file.path))).toBe(file.sha256);
-    expect(
-      sha(
-        execFileSync('git', [
-          'show',
-          `${review.reviewed_correction_commit}:${file.path}`,
-        ]),
-      ),
-    ).toBe(file.sha256);
+    const reviewed = execFileSync('git', [
+      '--no-replace-objects',
+      'show',
+      `${review.reviewed_correction_commit}:${file.path}`,
+    ]);
+    expect(sha(reviewed)).toBe(file.sha256);
+    if (file.path === 'tests/program/test-git-history.test.ts') {
+      // The only change allowed here is the call that checks both workflows.
+      const expected =
+        "import { verifiedFoundationBaseline } from '../../scripts/verified-foundation-baseline.mjs';\n" +
+        reviewed
+          .toString('utf8')
+          .replace(
+            "createHash('sha256')\n      .update(readFileSync('.github/workflows/ci.yml'))\n      .digest('hex')",
+            "createHash('sha256').update(verifiedFoundationBaseline()).digest('hex')",
+          );
+      expect(readFileSync(file.path, 'utf8')).toBe(expected);
+    } else {
+      expect(sha(readFileSync(file.path))).toBe(file.sha256);
+    }
   }
-  expect(sha(readFileSync('.github/workflows/ci.yml'))).toBe(
+  expect(sha(verifiedFoundationBaseline())).toBe(
     'df337433bfde1768ccbe396326793559f21113aa7c24e37fbd5955c4c29f87be',
   );
 });

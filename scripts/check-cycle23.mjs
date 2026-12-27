@@ -1,3 +1,4 @@
+import { verifyProtectedSources } from './verify-cycle6-protected-sources.mjs';
 import { admitNextFieldPublished } from './v1-next-native-source.mjs';
 import {
   validateFieldPublishedSource,
@@ -386,17 +387,15 @@ export function validateCycle23Manifest(manifest, ports = {}) {
         }
         throw Error(`Retained author source changed: ${file.path}`);
       }
-  const protectedFiles = JSON.parse(
-      read('docs/program/CYCLE4_PROTECTED_SOURCE.json'),
-    ).files,
+  const protectedCount = verifyProtectedSources(read),
     design = JSON.parse(read('docs/program/DESIGN_SYSTEM_CONTRACT.json'));
   if (
-    protectedFiles.length !== 128 ||
+    protectedCount !== 128 ||
     design.locks.length !== 5 ||
     design.bindings.length !== 13
   )
     throw Error('Complete protected128/design5/bindings13 required');
-  for (const file of [...protectedFiles, ...design.locks])
+  for (const file of design.locks)
     if (sha(read(file.path)) !== file.sha256)
       throw Error(`Protected or design source changed: ${file.path}`);
   for (const binding of design.bindings)

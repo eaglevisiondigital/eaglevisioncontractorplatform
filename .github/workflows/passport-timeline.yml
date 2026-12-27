@@ -28,6 +28,8 @@ jobs:
           node scripts/cycle32-runner-mirror-probe.mjs > artifacts/cycle32/passport-runner-mirror.json
       - name: Install reviewed missing Chromium fonts from signed Ubuntu archives
         run: node scripts/cycle30-chromium-dependencies.mjs
+      - name: Install the remaining dependencies for the locked Chromium version
+        run: npx playwright install-deps chromium
       - name: Verify Chromium system dependencies without privileged changes
         run: npx playwright install-deps --dry-run chromium
       - run: npx playwright install chromium

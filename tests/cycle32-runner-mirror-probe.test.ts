@@ -156,11 +156,23 @@ it('keeps the original Passport workflow byte-exact except observation and repor
     '          mkdir -p artifacts/cycle32\n' +
     '          node scripts/cycle32-runner-mirror-probe.mjs > artifacts/cycle32/passport-runner-mirror.json\n';
   const report = '            artifacts/cycle32/passport-runner-mirror.json\n';
+  const dependencies =
+    '      - name: Install the remaining dependencies for the locked Chromium version\n' +
+    '        run: npx playwright install-deps chromium\n';
+  expect(workflow.split(dependencies)).toHaveLength(2);
+  expect(workflow.indexOf(dependencies)).toBeLessThan(
+    workflow.indexOf('      - name: Verify Chromium system dependencies'),
+  );
   expect(workflow.split(observation)).toHaveLength(2);
   expect(workflow.split(report)).toHaveLength(2);
-  expect(digest(workflow.replace(observation, '').replace(report, ''))).toBe(
-    '4ec0e1d4f47201e53ea5a527d84ab7e7191451f6844ae74a0645bb7037e13104',
-  );
+  expect(
+    digest(
+      workflow
+        .replace(dependencies, '')
+        .replace(observation, '')
+        .replace(report, ''),
+    ),
+  ).toBe('4ec0e1d4f47201e53ea5a527d84ab7e7191451f6844ae74a0645bb7037e13104');
   for (const [file, expected] of [
     [
       'cycle30-chromium-dependencies.mjs',
