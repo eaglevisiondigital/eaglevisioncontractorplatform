@@ -1,0 +1,217 @@
+body:has(.staff-test) {
+  margin: 0;
+}
+.staff-test {
+  --st-ink: #102e29;
+  --st-green: #00543e;
+  --st-line: #ccdcd5;
+  color: var(--st-ink);
+  background: #f4f8f6;
+  font:
+    1rem/1.45 Inter,
+    system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  min-height: 100vh;
+  max-width: none;
+  padding: 0 max(1.2rem, calc((100% - 72rem) / 2)) 2.5rem;
+  overflow-wrap: anywhere;
+}
+
+.staff-test,
+.staff-test * {
+  box-sizing: border-box;
+}
+.staff-test :is(h1, h2, p) {
+  margin: 0;
+}
+.staff-test p {
+  color: #475f59;
+  font-size: 0.9rem;
+}
+.staff-test :is(.st-bar, .st-intro, .st-total) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.staff-test .st-bar {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--st-line);
+  color: var(--st-green);
+}
+.staff-test .st-intro {
+  padding: 2rem 0 1.2rem;
+}
+.staff-test .st-kicker {
+  color: #146854;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-weight: 700;
+}
+.staff-test h1 {
+  font-size: clamp(1.9rem, 3.3vw, 2.65rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  margin: 0.35rem 0 0.45rem;
+}
+.staff-test .st-intro > div:first-child p {
+  font-size: 1rem;
+}
+.staff-test .st-gate {
+  padding: 0.7rem 1rem;
+  border-left: 4px solid #117454;
+  background: #e2f3eb;
+  color: var(--st-green);
+}
+.staff-test .st-status {
+  font-size: 0.875rem;
+  color: #435c55;
+  border: 0;
+}
+.staff-test .st-error {
+  background: #fff6e6;
+  color: #71350b;
+  padding: 1rem;
+  border-left: 4px solid #a25415;
+}
+.staff-test .st-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+.staff-test .st-grid section {
+  background: #fff;
+  border: 1px solid var(--st-line);
+  border-radius: 0.8rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  box-shadow: 0 3px 6px #10372d08;
+}
+.staff-test h2 {
+  font-size: 1.23rem;
+  letter-spacing: -0.02em;
+  margin-top: -0.5rem;
+}
+.staff-test .st-number {
+  color: var(--st-green);
+  font:
+    600 0.9rem/1.45 ui-monospace,
+    monospace;
+}
+.staff-test form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  flex: 1;
+  margin: 0;
+}
+.staff-test .st-pair {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 0.75rem;
+}
+.staff-test label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--st-ink);
+}
+.staff-test input {
+  display: block;
+  width: 100%;
+  border: 1px solid #81988e;
+  background: white;
+  color: var(--st-ink);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  padding: 0.65rem;
+  margin: 0.3rem 0 0;
+}
+.staff-test :is(label, .st-pair) + p {
+  font-size: 0.82rem;
+  margin-top: -0.4rem;
+}
+.staff-test .st-total {
+  border-top: 1px solid var(--st-line);
+  margin-top: auto;
+  padding-top: 0.8rem;
+}
+.staff-test .st-total strong {
+  font-size: 1.35rem;
+}
+.staff-test button {
+  background: var(--st-green);
+  border: 1px solid var(--st-green);
+  border-radius: 0.45rem;
+  color: white;
+  padding: 0.7rem 1rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.staff-test .st-quiet {
+  color: var(--st-green);
+  background: transparent;
+  border-color: #a0b9ae;
+  padding: 0.55rem 0.9rem;
+}
+.staff-test button:disabled,
+.staff-test fieldset:disabled button {
+  background: #e8efeb;
+  border-color: #d4e2db;
+  color: #53675e;
+  cursor: not-allowed;
+}
+.staff-test .st-grid section > p + button {
+  margin-top: auto;
+}
+.staff-test button:enabled:hover {
+  background: #0a6c50;
+  color: white;
+}
+.staff-test :is(input, button):focus-visible {
+  outline: 3px solid #11634b;
+  outline-offset: 3px;
+}
+
+@media (max-width: 58rem) {
+  .staff-test .st-grid {
+    grid-template-columns: 1fr;
+  }
+  .staff-test .st-intro {
+    padding: 1.3rem 0 0.4rem;
+  }
+  .staff-test .st-grid section {
+    gap: 1rem;
+  }
+}
+
+.staff-test .st-signin {
+  display: grid;
+  gap: 1rem;
+  max-width: 28rem;
+  margin: 8vh auto;
+  padding: 1.5rem;
+  border: 1px solid var(--st-line);
+  border-radius: 0.8rem;
+  background: #fff;
+}
+.staff-test .st-signin :is(input, button, .mfa-qr) {
+  max-width: 100%;
+}
+.staff-test .st-signin section {
+  display: grid;
+  gap: 0.75rem;
+}
