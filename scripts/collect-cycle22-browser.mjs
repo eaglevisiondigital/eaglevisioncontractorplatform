@@ -1,3 +1,4 @@
+import { verifiedProtectedInventory } from './verify-cycle6-protected-sources.mjs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import {
@@ -299,9 +300,7 @@ export function collectCycle22Browser(
       throw Error(`Protected source changed: ${entry.path}`);
     return { path: entry.path, sha256: actual };
   };
-  const protectedFiles = json(
-      'docs/program/CYCLE4_PROTECTED_SOURCE.json',
-    ).files.map(checked),
+  const protectedFiles = verifiedProtectedInventory(readFileSync),
     design = json('docs/program/DESIGN_SYSTEM_CONTRACT.json'),
     locks = design.locks.map(checked),
     bindings = design.bindings.map((entry) => {

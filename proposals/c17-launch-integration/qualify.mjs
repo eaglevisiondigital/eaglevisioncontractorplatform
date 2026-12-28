@@ -18,7 +18,7 @@ import { pathToFileURL } from 'node:url';
 const directory = 'proposals/c17-launch-integration';
 const base = '892bf5127af2268e6066a20d259a808b5b893cec';
 const evidenceHash =
-  '22b3fe6c7dc79addd65b631fcd7388988c0a869ac8e87e0f9e18b48ebdf39dcf';
+  'd6c51aa05ecd2e055846721e8f43cc2c71a6bb32dee34da84b667516a5a566ca';
 const sha = (b) => createHash('sha256').update(b).digest('hex');
 const git = (...a) => execFileSync('git', ['--no-replace-objects', ...a]);
 export async function preflight({

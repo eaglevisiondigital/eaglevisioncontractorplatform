@@ -1,5 +1,5 @@
 [build]
-  command = "node scripts/netlify-build-guard.mts && npm run build"
+  command = "node scripts/netlify-build-guard.mts && npm run build && if [ \"$BRANCH\" = codex/contractor-branding-preview-20261227 ]; then if [ \"$CONTEXT\" = deploy-preview ] && [ -n \"$EV_STAFF_TEST_PROJECT_REF\" ]; then node scripts/build-test-staff.mts || exit 1; fi; node scripts/test-email-preview.mjs && node scripts/record-staging-source.mts; fi"
   publish = "dist"
 [build.environment]
   NODE_VERSION = "24"

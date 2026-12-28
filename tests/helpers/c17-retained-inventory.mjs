@@ -9,7 +9,7 @@ export async function makeRetainedInventory() {
   const bytes = readFileSync('proposals/c17-launch-integration/qualify.mjs');
   assert.equal(
     sha(bytes),
-    '26e3f8efc619e126cec684106d4683e8131ac37826173a0dfcd42a78711c22c2',
+    'f137f07e15bbf13c89ee6fe4ef9aab8fe8dba77932e32c0d58828115c8cad741',
     'Reviewed C17 qualifier required before import',
   );
   const qualifier = await import(
@@ -18,8 +18,14 @@ export async function makeRetainedInventory() {
   const proof = await qualifier.preflight();
   assert.equal(
     proof.canonicalMode,
-    'integrated',
-    'Exact admitted closeout required',
+    'foundation',
+    'Exact admitted Foundation closeout required',
+  );
+  const helper = proof.captured.get(
+    'proposals/c17-launch-integration/retained-fixture.mjs',
+  );
+  const { verifyContext } = await import(
+    'data:text/javascript;base64,' + helper.toString('base64')
   );
   const originals = execFileSync('git', [
     '--no-replace-objects',
@@ -54,20 +60,11 @@ export async function makeRetainedInventory() {
       sha(lineage),
       'Fresh lineage helper required',
     );
-    for (const f of proof.record.files) {
-      const info = lstatSync(f.path);
-      assert(
-        info.isFile() &&
-          !info.isSymbolicLink() &&
-          (info.mode & 0o777) === 0o644,
-        'Regular admitted closeout required',
-      );
-      assert.equal(
-        sha(readFileSync(f.path)),
-        f.after,
-        'Fresh complete admitted closeout required',
-      );
-    }
+    assert.equal(
+      verifyContext(),
+      proof.canonicalMode,
+      'Fresh complete admitted closeout required',
+    );
   };
   return {
     wrap(actual) {

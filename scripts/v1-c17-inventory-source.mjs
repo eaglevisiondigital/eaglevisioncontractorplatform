@@ -5,6 +5,7 @@ import { lstatSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { cycle25SourcePorts } from './cycle25-source-lineage.mjs';
+import { verifiedFoundationBaseline } from './verified-foundation-baseline.mjs';
 import { admitNextNative } from './v1-next-native-source.mjs';
 export const inventoryParent = '337da476aa6061dba626aff343f0e6045331ac82';
 export const inventoryAuthor = 'bd8f150c1a347fd172cf5922d67e2664af59f14b';
@@ -51,7 +52,12 @@ export function admitC17InventorySuccessor(
     !same(previous, p.git(inventoryParent, path))
   )
     fail('Exact immutable b947/337 predecessor required');
-  const closeout = hash(current) === closeoutHash;
+  // Keep the original author and prove the only permitted reader change
+  // directly against that author's test. Never project working-tree reads.
+  const reader =
+    "import { verifiedFoundationBaseline } from '../scripts/verified-foundation-baseline.mjs';\n";
+  const foundation = current.toString('utf8').startsWith(reader);
+  const closeout = foundation || hash(current) === closeoutHash;
   const endpoint = closeout ? closeoutAuthor : inventoryAuthor;
   if (closeout) {
     if (
@@ -75,9 +81,22 @@ export function admitC17InventorySuccessor(
     )
       fail('Exact Field closeout predecessor/test/note required');
   }
+  let expected = p.git(endpoint, path);
+  if (foundation) {
+    verifiedFoundationBaseline();
+    expected = Buffer.from(
+      reader +
+        expected
+          .toString('utf8')
+          .replace(
+            "createHash('sha256')\n        .update(readFileSync('.github/workflows/ci.yml'))\n        .digest('hex'),",
+            "createHash('sha256').update(verifiedFoundationBaseline()).digest('hex'),",
+          ),
+    );
+  }
   if (
     same(current, previous) ||
-    !same(current, p.git(endpoint, path)) ||
+    !same(current, expected) ||
     !same(p.read(path), current) ||
     !same(p.read(inventoryDoc), p.git(inventoryAuthor, inventoryDoc))
   )

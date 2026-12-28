@@ -47,7 +47,7 @@
   "companions": [
     {
       "path": "proposals/c17-launch-integration/retained-fixture.mjs",
-      "sha256": "feb110b5270646dfcb2247335340e0b49d59ef6117dd3345d2400eea1b1c5be2",
+      "sha256": "1254f9b91d601963a3fa359fd25b23b3051c2b4dfbffd5466e23de95c7d51fcf",
       "mode": "100644"
     },
     {

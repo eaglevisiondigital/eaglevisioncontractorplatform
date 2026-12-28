@@ -19,9 +19,20 @@ const metadata = {
 };
 it('the real source API admits only the exact current closeout as build-only evidence', () => {
   const bytes = readFileSync(metadata.path);
-  expect(createHash('sha256').update(bytes).digest('hex')).toBe(
+  const original = execFileSync('git', [
+    '--no-replace-objects',
+    'show',
+    '76ee5226c52a850d5f692c8aac965d0487e0f544:' + metadata.path,
+  ]);
+  expect(createHash('sha256').update(original).digest('hex')).toBe(
     '46747ffb4188b925fa2a64250be069a32e126fc72befac8918028f7594840d9a',
   );
+  expect(createHash('sha256').update(bytes).digest('hex')).toBe(
+    'e9ef62d4edf8cee5126eb41f49b18406773590f0b2726b1b7b4fe3e8ad28a69d',
+  );
+  expect(() =>
+    source.admitCycle33V1C17Compatibility(metadata, original),
+  ).toThrow('Complete exact current C17 test/doc bundle required');
   expect(source.admitCycle33V1C17Compatibility(metadata, bytes)).toMatchObject({
     inventory_successor: {
       source_commit: '76ee5226c52a850d5f692c8aac965d0487e0f544',

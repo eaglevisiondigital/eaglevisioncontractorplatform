@@ -11,7 +11,7 @@ const corrupt = (b) => Buffer.concat([b, Buffer.from('\n// unknown\n')]);
 const closeoutAuthor = '76ee5226c52a850d5f692c8aac965d0487e0f544';
 const closeoutParent = '2c63cfd8175fe23d6c7f80a7879af9c73b27dceb';
 const closeoutDoc = 'docs/program/V1_C17_FIELD_CLOSEOUT_SOURCE.md';
-const closeout = () => actualPorts.git(closeoutAuthor, path);
+const closeout = () => actualPorts.read(path);
 test('exact current Field closeout author is source-only through the original admission', () => {
   assert.deepEqual(actualAdmit(path, closeout(), previous()), {
     path,

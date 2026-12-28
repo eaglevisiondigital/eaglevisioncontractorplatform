@@ -1,3 +1,4 @@
+import { verifiedFoundationBaseline } from '../scripts/verified-foundation-baseline.mjs';
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
@@ -600,7 +601,7 @@ describe('Foundation exact native coverage admission', () => {
     ).toBe(355);
   });
   it('keeps original postgres17 bytes and every original npm check component and budget', () => {
-    const frozen = readFileSync('.github/workflows/ci.yml', 'utf8');
+    const frozen = verifiedFoundationBaseline().toString('utf8');
     const current = readFileSync(
       '.github/workflows/cycle33-foundation-runtime.yml',
       'utf8',

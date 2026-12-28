@@ -127,6 +127,7 @@ export async function prepareContractorInvoice(
   )
     throw Error('Expected tenant invoice');
   const message = await prepareTenantNotification(input, receipt, {
+    branding: repository.branding,
     async load(org, customer) {
       const context = await repository.load(org, customer);
       if (!isDeepStrictEqual(context.profile, profile))
@@ -147,6 +148,7 @@ export async function prepareContractorInvoice(
     headers: fields,
     subject: message.subject,
     html: message.html,
+    attachments: message.attachments,
     text: message.text,
     delivery: message.delivery,
     providerRequest: message.providerRequest,
