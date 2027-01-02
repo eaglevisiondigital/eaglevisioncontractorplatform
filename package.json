@@ -4,7 +4,7 @@
   "description": "Propel Contractor Suite by Eagle Vision: multi-tenant estimating, contractor operations, invoicing and payment orchestration.",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node tenants/saul/generate.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
