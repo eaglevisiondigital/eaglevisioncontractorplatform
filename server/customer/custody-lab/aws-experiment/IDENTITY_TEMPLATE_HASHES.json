@@ -1,7 +1,7 @@
 {
   "schema": "propel-offline-package-hashes-v1",
   "binding": "UNBOUND_TEMPLATE_NOT_ATTACHABLE",
-  "source": "e60aa83313f363c06366b361842c54baf8f711b67c3d4bc95209cb90e4a2b263",
+  "source": "5f32dc24bcd2d341dcb78efb7822f13d3ca35d62b80155364d323e2cb3bf2165",
   "bundle": "44aac2b5210df44d55ae97b8a69ed03b6a8644748c558c636f26f7cd2aa90ac4",
   "sourceFiles": [
     {
@@ -58,7 +58,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "147c300e2aa125ee697f8b70a6a0e3aaeb1a2c027b5606979ac1e07744d362f9"
+      "sha256": "06e8eb1785f9a6ac62d7a9ec75a341df9ed1c9880edcf91e3e4e8a60a02637d1"
     },
     {
       "path": "package-lock.json",
