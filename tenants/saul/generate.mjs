@@ -59,7 +59,8 @@ const details = (list) =>
   `<section class="wrap"><div class="grid">${list.map(([h, p]) => `<article><h3>${h}</h3><p>${p}</p></article>`).join('')}</div>${cta()}</section>`;
 const form = (
   contact,
-) => `<section class="wrap split"><div><small>Saul 2 Paul</small><h1>${contact ? 'Contact us' : 'Free estimate'}</h1><p>${contact ? 'What can we help you with?' : 'Tell us about your property and the work you have in mind.'}</p>${call}<p>${mail}</p>${contact ? cta() : ''}</div><form data-kind="${contact ? 'Contact' : 'Estimate'}"><strong>TEST preview. Use sample details only.</strong>
+  inquiry = false,
+) => `<section class="wrap split"><div><small>Saul 2 Paul</small>${inquiry ? '<h2>Ask about financing</h2>' : contact ? '<h1>Contact us</h1>' : '<h1>Free estimate</h1>'}<p>${inquiry ? 'Ask us about financing a gutter, fence or construction project. This sends a question to Saul 2 Paul. It does not start a credit application. Leave out banking and credit details.' : contact ? 'What can we help you with?' : 'Tell us about your property and the work you have in mind.'}</p>${call}<p>${mail}</p>${contact ? cta() : ''}</div><form data-kind="${inquiry ? 'Financing inquiry' : contact ? 'Contact' : 'Estimate'}"><strong>TEST preview. Use sample details only.</strong>
 ${[
   ['Name', 'name', 200],
   ['Phone', 'phone', 40, 'tel'],
@@ -74,10 +75,10 @@ ${[
   )
   .join('')}
 <label>Property<select name="property_type"><option value="residential">Residential</option><option value="commercial">Commercial</option></select></label>
-<label>Service<select name="service_category">${['Gutters', 'Privacy fences', 'Construction', 'Financing', 'Other'].map((s) => '<option>' + s + '</option>').join('')}</select></label>
+${inquiry ? '<input type="hidden" name="service_category" value="Financing">' : `<label>Service<select name="service_category">${['Gutters', 'Privacy fences', 'Construction', 'Financing', 'Other'].map((s) => '<option>' + s + '</option>').join('')}</select></label>`}
 <label>Project or question<textarea required minlength="10" maxlength="2500" name="description"></textarea></label>
 <label>How should we reply?<select name="contact_preference"><option value="phone">Call me</option><option value="email">I agree to email about this request</option></select></label>
-<input hidden name="honeypot" autocomplete="off"><div id="challenge"></div><button disabled class="btn">Send ${contact ? 'message' : 'estimate request'} ${icon('arrow')}</button><output role="status">Checking availability…</output></form></section>`;
+<input hidden name="honeypot" autocomplete="off"><div id="challenge"></div><button disabled class="btn">Send ${inquiry ? 'financing question' : contact ? 'message' : 'estimate request'} ${icon('arrow')}</button><output role="status">Checking availability…</output></form></section>`;
 const pages = {
   '': [
     'Home',
@@ -126,7 +127,8 @@ const pages = {
           '3. Compare offers',
           'Review the APR, fees, payment schedule and total repayment before choosing a lender.',
         ],
-      ]),
+      ]) +
+      form(true, true),
   ],
   'free-estimate': [
     'Free Estimate',
@@ -171,9 +173,11 @@ for (const [k, [name, title, desc, pic, body]] of Object.entries(pages)) {
   const pageTitle =
     (cities[name]
       ? 'Gutters & Privacy Fences in ' + name + ', FL'
-      : k === 'financing' ? 'Fence Financing & Gutter Financing in Florida' : k
-        ? name + ' | Emerald Coast, FL'
-        : 'Gutters, Privacy Fences & Construction | Emerald Coast, FL') +
+      : k === 'financing'
+        ? 'Fence Financing & Gutter Financing in Florida'
+        : k
+          ? name + ' | Emerald Coast, FL'
+          : 'Gutters, Privacy Fences & Construction | Emerald Coast, FL') +
     ' | Saul 2 Paul';
   const faqs = [
     [
