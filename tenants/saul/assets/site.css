@@ -61,7 +61,8 @@ svg {
 header {
   position: relative;
   z-index: 5;
-  background: white;
+  background: var(--black);
+  color: white;
 }
 header .wrap,
 nav,
@@ -119,7 +120,7 @@ sup {
   position: absolute;
   left: 28px;
   top: 21px;
-  color: #555;
+  color: var(--gold);
   text-transform: uppercase;
   font-size: 9px;
   letter-spacing: 1px;
@@ -147,6 +148,7 @@ header .btn {
 }
 #menu {
   display: none;
+  color: inherit;
   background: none;
   border: none;
   font-size: 25px;
@@ -408,10 +410,6 @@ footer .wrap > div {
   gap: 8px;
   justify-items: start;
 }
-footer img {
-  background: white;
-  border-radius: 4px;
-}
 footer .wrap:last-child {
   border-top: 1px solid #444;
   padding: 22px 0;
@@ -424,7 +422,7 @@ footer .wrap:last-child {
     top: 100%;
     left: 0;
     width: 100%;
-    background: white;
+    background: var(--black);
     padding: 20px 6%;
     gap: 4px;
     align-items: start;

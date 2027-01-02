@@ -13,7 +13,7 @@ const path = (k) => base + (k ? k + '/' : '');
 const logo =
   '<img width="126" height="84" src="' +
   assets +
-  'saul-2-paul-builders-and-gutters-logo.jpg" alt="Saul 2 Paul Builders and Gutters">';
+  'saul-2-paul-builders-and-gutters-logo-transparent.png" alt="Saul 2 Paul Builders and Gutters">';
 const icons = {
   arrow: 'M4 12h16m-7-7 7 7-7 7',
   phone: 'M6 3H3C2 13 11 22 21 21v-5l-5-2-2 2q-4-2-6-6l2-2-2-5Z',
